@@ -1,0 +1,4343 @@
+/* El amor que sembraron — global styles.
+   Palette: ressources/charte (charte.json, variables.css). All text is deep blue
+   (or cream on deep blue). Sage and gold are decorative only. */
+
+/* ---------- Charter ---------- */
+:root {
+  --bleu-ciel: #A5C8DF;
+  --vert-sauge: #829C83;
+  --creme: #F3EBDD;
+  --or-doux: #B19664;
+  --bleu-profond: #344D59;
+
+  --texte-taille: 1.125rem;   /* 18 px minimum */
+  --texte-interligne: 1.6;    /* ≥ 1.5 */
+  --cible-min: 48px;          /* buttons and touch targets */
+
+  /* Derived from the charter (no new color) */
+  --ombre: rgb(52 77 89 / 0.35);
+  --bleu-profond-fonce: color-mix(in srgb, var(--bleu-profond) 85%, black);
+
+  --police-titre: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --police-texte: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Shared by the cover and the access card */
+  --ease-salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --oro-oscuro: color-mix(in srgb, var(--or-doux) 68%, black);
+  --oro-claro: color-mix(in srgb, var(--or-doux) 42%, white);
+  --oro: 1;                   /* gold foil brightness (the cover tilts it) */
+  /* Material reliefs: SVG noise lit from the top left (rendered once, as images),
+     mid-grey on flat areas so that soft-light keeps the charter colors. */
+  --textura-tela: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .9' numOctaves='2' seed='3' stitchTiles='stitch' result='h'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .02' numOctaves='2' seed='8' stitchTiles='stitch' result='v'/%3E%3CfeComposite in='h' in2='v' operator='arithmetic' k2='.5' k3='.5'/%3E%3CfeDiffuseLighting surfaceScale='1.3' diffuseConstant='1.1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.68'/%3E%3CfeFuncG type='linear' slope='.68'/%3E%3CfeFuncB type='linear' slope='.68'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  --textura-cuero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.8' diffuseConstant='1.1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='45'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.64'/%3E%3CfeFuncG type='linear' slope='.64'/%3E%3CfeFuncB type='linear' slope='.64'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --textura-papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='.9' diffuseConstant='1.1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.555'/%3E%3CfeFuncG type='linear' slope='.555'/%3E%3CfeFuncB type='linear' slope='.555'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  /* Botanical endpaper print (pastedown and flyleaf): sage sprigs, gold seeds, half-drop repeat */
+  --motivo-guarda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Cg fill='%23829C83' fill-opacity='.55'%3E%3Cg transform='translate(14 38) rotate(-8)'%3E%3Cpath d='M0 0C3-4 6.5-9 8-17' fill='none' stroke='%23829C83' stroke-opacity='.7' stroke-width='.9' stroke-linecap='round'/%3E%3Cpath transform='translate(2.8 -3.9) rotate(-7)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(5 -7.8) rotate(-114) scale(.92)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(6.9 -12.5) rotate(-22) scale(.84)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(8 -17) rotate(-79) scale(.78)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3C/g%3E%3Cg transform='translate(58 80) scale(-1 1) rotate(-8)'%3E%3Cpath d='M0 0C3-4 6.5-9 8-17' fill='none' stroke='%23829C83' stroke-opacity='.7' stroke-width='.9' stroke-linecap='round'/%3E%3Cpath transform='translate(2.8 -3.9) rotate(-7)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(5 -7.8) rotate(-114) scale(.92)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(6.9 -12.5) rotate(-22) scale(.84)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3Cpath transform='translate(8 -17) rotate(-79) scale(.78)' d='M0 0c2.2-2.6 6-2.6 8.4 0-2.4 2.6-6.2 2.6-8.4 0z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23B19664' fill-opacity='.7'%3E%3Ccircle cx='57' cy='30' r='1.3'/%3E%3Ccircle cx='15' cy='72' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Self-hosted fonts (SIL OFL 1.1, see fonts/OFL-*.txt) ---------- */
+@font-face {
+  font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('fonts/cormorant-garamond-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('fonts/cormorant-garamond-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap;
+  src: url('fonts/cormorant-garamond-500-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/lora-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url('fonts/lora-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('fonts/lora-600-normal.woff2') format('woff2');
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--creme);
+  color: var(--bleu-profond);
+  font-family: var(--police-texte);
+  font-size: var(--texte-taille);
+  line-height: var(--texte-interligne);
+  overflow-x: clip; /* never any horizontal scrolling */
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+p { margin: 0; }
+
+/* ---------- Buttons ---------- */
+.boton {
+  min-height: var(--cible-min);
+  min-width: var(--cible-min);
+  padding: 0.7rem 1.6rem;
+  border: 2px solid var(--bleu-profond);
+  border-radius: 999px;
+  font-family: var(--police-texte);
+  font-size: var(--texte-taille);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, transform 150ms ease-out;
+}
+.boton--pleno {
+  background: var(--bleu-profond);
+  color: var(--creme);
+}
+.boton--pleno:hover:not(:disabled) { background: var(--bleu-profond-fonce); }
+.boton:active:not(:disabled) { transform: scale(0.97); }
+.boton:focus-visible {
+  outline: 3px solid var(--bleu-profond);
+  outline-offset: 3px;
+}
+.boton:disabled { cursor: default; }
+
+/* ---------- Loading / error states ---------- */
+.estado {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.indicador-carga {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid var(--or-doux);
+  border-top-color: var(--bleu-profond);
+  animation: girar 1.1s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Animated hand ---------- */
+.mano-animada {
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: 0.35rem;
+  fill: var(--creme);
+  stroke: var(--bleu-profond);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  animation: tocar 1.8s ease-in-out infinite;
+}
+.mano-pliegue { fill: none; }
+@keyframes tocar {
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-7px); }
+  40% { transform: translateY(-2px) scale(0.95); }
+}
+
+/* ==========================================================================
+   Shared ambient (lib/components/ambiente.dart): a table in soft window
+   light, behind the access card, the loader and the cover. It stays mounted
+   from one to the next, so the light never flickers between them.
+   Layers inside .libro-app: room light, halo and dust (z 0) < the screen
+   (z 1) < the branch shadow, multiplied over everything (z 2).
+   ========================================================================== */
+.libro-app { position: relative; isolation: isolate; }
+.libro-app--ambiente > :not(.ambiente, .oro-defs) { position: relative; z-index: 1; }
+.ambiente {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, color-mix(in srgb, var(--creme) 70%, white) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 70% at 50% -10%, color-mix(in srgb, var(--bleu-ciel) 22%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 90% at 50% 50%, var(--creme) 55%, color-mix(in srgb, var(--creme) 78%, var(--bleu-profond)) 100%);
+}
+.oro-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.oro-0, .oro-4 { stop-color: var(--oro-oscuro); }
+.oro-1, .oro-3, .oro-6 { stop-color: var(--or-doux); }
+.oro-2, .oro-5 { stop-color: var(--oro-claro); }
+
+/* Breathing light + slow rays */
+.ambiente-halo {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 46%;
+  width: min(150vw, 70rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, white 55%, transparent) 0%, color-mix(in srgb, var(--creme) 40%, transparent) 35%, transparent 62%);
+  animation: aparecer 2.4s ease-out both, respirar 9s ease-in-out 2.4s infinite;
+  pointer-events: none;
+}
+.ambiente-halo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(255 255 255 / 0.22) 0deg 3deg, transparent 6deg 16deg, rgb(255 255 255 / 0.22) 19deg);
+  filter: blur(6px);
+  mask: radial-gradient(circle, black 0%, transparent 58%);
+  -webkit-mask: radial-gradient(circle, black 0%, transparent 58%);
+  animation: girar 140s linear infinite;
+}
+@keyframes respirar {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 1.08; opacity: 0.75; }
+}
+
+/* Gold dust rising through the light */
+.ambiente-polvo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambiente-mota {
+  position: absolute;
+  left: var(--x);
+  bottom: -12px;
+  width: var(--tamano);
+  height: var(--tamano);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--or-doux) 60%, white) 0%, var(--or-doux) 45%, transparent 72%);
+  box-shadow: 0 0 calc(var(--tamano) * 2.5) color-mix(in srgb, var(--or-doux) 55%, transparent);
+  opacity: 0;
+  animation: mota var(--duracion) linear var(--retraso) infinite;
+  will-change: translate, opacity;
+}
+@keyframes mota {
+  0%   { translate: 0 0; opacity: 0; }
+  12%  { opacity: 0.85; }
+  50%  { translate: 22px -55svh; }
+  85%  { opacity: 0.55; }
+  100% { translate: -14px -108svh; opacity: 0; }
+}
+
+/* Shadow of a leafy branch near a window, swaying */
+.ambiente-ramas {
+  position: absolute;
+  z-index: 2;
+  top: -3%;
+  right: -7%;
+  width: min(64vw, 40rem);
+  height: auto;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 95% 0;
+  animation: ramas-aparecer 3s ease-out 0.4s forwards, viento 11s ease-in-out 3.4s infinite alternate;
+  will-change: transform;
+}
+@keyframes ramas-aparecer { to { opacity: 0.12; } }
+@keyframes viento {
+  0%   { transform: rotate(0deg) translate(0, 0); }
+  45%  { transform: rotate(-2deg) translate(-8px, 5px); }
+  100% { transform: rotate(1.4deg) translate(5px, -4px); }
+}
+
+/* ==========================================================================
+   Opening scene (lib/libro/portada.dart): a real hardcover book in soft light.
+   3D: boards at ±--medio, page block edges and a leather spine, seen in a
+   slight three-quarter pose (--rx0, --ry0). Light comes from the top left.
+   Entrance ≈ 3.4 s; opening = 2600 ms (must match _duracionApertura).
+   Colors: charter only, mixed with white / black for light, shade and metal.
+   ========================================================================== */
+.portada {
+  --rx: 0deg; --ry: 0deg; --gx: 30%; --gy: 20%;
+  --tela-canto: color-mix(in srgb, var(--bleu-ciel) 70%, var(--bleu-profond));
+  --papel-linea: color-mix(in srgb, var(--creme) 80%, var(--or-doux));
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 5svh, 4rem) 1rem clamp(2.75rem, 8svh, 5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+/* Cream veil that swallows everything at the end of the opening */
+.portada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--creme);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Stage: entrance and final dive. No perspective here: see .portada-libro */
+.portada-escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: posar-libro 1.4s var(--ease-salida) both;
+}
+@keyframes posar-libro {
+  from { opacity: 0; transform: translateY(46px) rotateX(16deg) scale(0.94); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Shadow on the "table", breathing with the float */
+.portada-sombra {
+  position: absolute;
+  left: 52%;
+  top: 100%;
+  width: 86%;
+  height: clamp(1.6rem, 7%, 3rem);
+  translate: -50% -40%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(52 77 89 / 0.46) 0%, rgb(52 77 89 / 0.16) 45%, transparent 72%);
+  filter: blur(5px);
+  animation: sombra-flotar 7s ease-in-out 1.4s infinite;
+}
+.portada-sombra::before {           /* contact core */
+  content: '';
+  position: absolute;
+  inset: 32% 16%;
+  border-radius: 50%;
+  background: rgb(52 77 89 / 0.3);
+  filter: blur(5px);
+}
+@keyframes sombra-flotar {
+  0%, 100% { scale: 1; opacity: 1; }
+  50% { scale: 0.88; opacity: 0.72; }
+}
+
+/* Slow turn by itself on touch screens (the mouse drives it elsewhere) */
+.portada-pivote {
+  display: grid;
+  transform-style: preserve-3d;
+}
+@media (hover: none) {
+  .portada-pivote { animation: mecer 12s ease-in-out 1.4s infinite; }
+}
+@keyframes mecer {
+  0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+  50% { transform: rotateY(7deg) rotateX(-1.5deg); }
+}
+
+/* The book: container (cqi units), volume, pose, float.
+   At rest the pose is orthographic (perspective(none)): Chrome rasterizes
+   layers under a perspective projection below the screen resolution, which
+   blurs the cover text. The perspective comes back, smoothly, for the opening. */
+.portada-libro {
+  --ancho: max(min(17.5rem, 90vw), min(90vw, 34rem, calc((100svh - 10.5rem) * 0.7)));
+  --grosor: calc(var(--ancho) * 0.1);
+  --medio: calc(var(--grosor) / 2);
+  --rx0: -4deg;
+  --ry0: -16deg;
+  position: relative;
+  display: grid;
+  width: var(--ancho);
+  aspect-ratio: 7 / 10;
+  container-type: inline-size;
+  transform-style: preserve-3d;
+  transform: perspective(none) rotateX(calc(var(--rx0) + var(--rx))) rotateY(calc(var(--ry0) + var(--ry)));
+  transition: transform 900ms var(--ease-salida);
+  animation: flotar 7s ease-in-out 1.4s infinite;
+}
+@keyframes flotar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+/* ---------- Volume: faces hinged on an edge, then pushed to the back ---------- */
+.portada-cara {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.portada-cara--contratapa {       /* back board, casts the drop shadow */
+  inset: 0;
+  border-radius: 3px 6px 6px 3px;
+  background: var(--tela-canto);
+  transform: translateZ(calc(var(--medio) * -1));
+  box-shadow: 0 34px 60px -24px rgb(52 77 89 / 0.6), 0 14px 24px -12px rgb(52 77 89 / 0.35);
+}
+.portada-cara--corte {            /* fore-edge: the pages, between both boards (in shade) */
+  top: 0;
+  right: 0;
+  width: var(--grosor);
+  height: 100%;
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(var(--medio) * -1)) rotateY(90deg);
+  background:
+    linear-gradient(to right, var(--tela-canto) 0 2px, transparent 2px calc(100% - 2px), var(--tela-canto) calc(100% - 2px)),
+    linear-gradient(to bottom, rgb(52 77 89 / 0.14), rgb(52 77 89 / 0.06) 35%, rgb(52 77 89 / 0.2)),
+    repeating-linear-gradient(to right, var(--creme) 0 1.2px, var(--papel-linea) 1.2px 1.9px);
+  box-shadow: inset 0 3px 3px -2px rgb(52 77 89 / 0.4), inset 0 -3px 3px -2px rgb(52 77 89 / 0.4);
+}
+.portada-cara--cabeza,
+.portada-cara--pie {              /* head and tail of the page block */
+  left: 0;
+  width: 100%;
+  height: var(--grosor);
+  background:
+    linear-gradient(to right, var(--vert-sauge) 0 clamp(1.05rem, 5cqi, 1.6rem), transparent 0),
+    linear-gradient(to bottom, var(--tela-canto) 0 2px, transparent 2px calc(100% - 2px), var(--tela-canto) calc(100% - 2px)),
+    repeating-linear-gradient(to bottom, var(--creme) 0 1.2px, var(--papel-linea) 1.2px 1.9px);
+  box-shadow: inset -3px 0 3px -2px rgb(52 77 89 / 0.35);
+}
+.portada-cara--cabeza {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--medio) * -1)) rotateX(90deg);
+}
+.portada-cara--pie {
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--medio) * -1)) rotateX(-90deg);
+  filter: brightness(0.8);
+}
+.portada-cara--lomo {             /* rounded leather spine, five raised bands */
+  top: 0;
+  left: 0;
+  width: var(--grosor);
+  height: 100%;
+  border-radius: 3px;
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--medio) * -1)) rotateY(-90deg);
+  background:
+    var(--textura-cuero),
+    repeating-linear-gradient(to bottom,
+      transparent 0 13.4%,
+      rgb(0 0 0 / 0.22) 13.4% 13.9%, rgb(255 255 255 / 0.28) 13.9% 14.8%, rgb(0 0 0 / 0.18) 14.8% 15.6%,
+      transparent 15.6% 18%),
+    linear-gradient(to right, rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.18) 50%, rgb(0 0 0 / 0.25)),
+    var(--vert-sauge);
+  background-blend-mode: soft-light, normal, normal;
+}
+
+/* Half-title page, revealed under the cover */
+.portada-interior {
+  position: absolute;
+  inset: 3px 4px 3px 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(0.5rem, 3cqi, 1rem);
+  border-radius: 2px 5px 5px 2px;
+  transform: translateZ(calc(var(--medio) - 2px));
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse at 60% 40%, color-mix(in srgb, var(--creme) 65%, white), transparent 70%),
+    var(--creme);
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 26px 0 28px -22px rgb(52 77 89 / 0.38), inset 0 0 0 1px rgb(177 150 100 / 0.35);
+}
+.portada-interior::before,        /* light rising from the page at the end */
+.portada-interior::after {        /* shadow cast by the cover as it lifts */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+.portada-interior::before { background: radial-gradient(ellipse at 50% 45%, rgb(255 255 255 / 0.9), transparent 65%); }
+.portada-interior::after { background: linear-gradient(to right, rgb(52 77 89 / 0.55), rgb(52 77 89 / 0.08) 70%); }
+.portada-interior-rama { width: 34cqi; }
+.portada-interior .rama-tallo { stroke-dashoffset: 0; animation: none; }
+.portada-interior .rama-hoja,
+.portada-interior .rama-flor { opacity: 1; scale: 1; animation: none; }
+.portada-interior-titulo {
+  max-width: 70cqi;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 7cqi, 2.1rem);
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+.portada-interior-filete { width: 24cqi; height: 1px; background: var(--or-doux); }
+
+/* Leaves that turn after the cover: the flyleaf (same print as the pastedown),
+   then a tissue guard over the half-title. Each one lands a little more upright
+   than the sheet under it and rises above it at the hinge (--z-fin): the planes
+   never cross, so the 3D sorting stays clean (no sliver between the sheets). */
+.portada-hoja {
+  position: absolute;
+  inset: 3px 4px 3px 0;
+  border-radius: 2px 5px 5px 2px;
+  transform-origin: left center;
+  transform: translateZ(var(--z));
+  opacity: 0;
+}
+.portada-hoja--guarda {
+  --z: calc(var(--medio) - 1px);
+  --z-fin: calc(var(--medio) + 2px);
+  --giro: -164deg;
+  background: var(--textura-papel), var(--motivo-guarda), var(--creme);
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.3), inset 18px 0 22px -18px rgb(52 77 89 / 0.3);
+}
+.portada-hoja--seda {             /* translucent tissue: the title shows through */
+  --z: calc(var(--medio) - 1.5px);
+  --z-fin: calc(var(--medio) + 4px);
+  --giro: -160deg;
+  background:
+    linear-gradient(112deg, transparent 18%, rgb(255 255 255 / 0.38) 36%, transparent 58%),
+    rgb(250 247 241 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset 0 0 22px rgb(255 255 255 / 0.3);
+}
+.portada-hoja::after {            /* the leaf darkens as it stands on edge */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to right, rgb(52 77 89 / 0.3), rgb(52 77 89 / 0.08) 70%);
+  opacity: 0;
+}
+.portada-hoja--seda::after { background: linear-gradient(to right, rgb(52 77 89 / 0.16), rgb(255 255 255 / 0.2) 70%); }
+
+/* Gold ribbon bookmark (satin) */
+.portada-cinta {
+  position: absolute;
+  left: 26%;
+  top: calc(100% - 6px);
+  width: clamp(0.7rem, 3cqi, 0.95rem);
+  height: clamp(2.4rem, 11cqi, 3.6rem);
+  background: linear-gradient(to right,
+    var(--oro-oscuro),
+    var(--or-doux) 35%,
+    var(--oro-claro) 55%,
+    var(--or-doux) 75%,
+    var(--oro-oscuro));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  transform-origin: top center;
+  animation: aparecer 1s ease-out 2.6s both, balancear 5.5s ease-in-out 3.6s infinite;
+}
+@keyframes balancear {
+  0%, 100% { rotate: -3deg; }
+  50% { rotate: 4deg; }
+}
+
+/* Book finished: a second silk ribbon, sage, hangs beside the gold one */
+.portada-cinta--sauge {
+  left: calc(26% + clamp(0.7rem, 3cqi, 0.95rem) + 3px);
+  height: clamp(2.9rem, 13cqi, 4.3rem);
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--vert-sauge) 70%, var(--bleu-profond)),
+    var(--vert-sauge) 35%,
+    color-mix(in srgb, var(--vert-sauge) 65%, white) 55%,
+    var(--vert-sauge) 75%,
+    color-mix(in srgb, var(--vert-sauge) 70%, var(--bleu-profond)));
+  animation: aparecer 1s ease-out 2.8s both, balancear 6.2s ease-in-out 3.2s infinite reverse;
+}
+
+/* Reading bookmark: sage silk slipped between the pages, as deep in the page
+   block as the last chapter discovered (--avance 0 → 1, front → back). Only
+   its forked end shows, beyond the fore-edge. */
+.portada-marcapaginas {
+  --avance: 0;
+  position: absolute;
+  top: 13%;
+  left: calc(100% - 8px);
+  width: clamp(1.4rem, 7cqi, 2.6rem);
+  height: clamp(1.4rem, 7.5cqi, 2.1rem);
+  transform: translateZ(calc(var(--medio) - 3px - var(--avance) * (var(--grosor) - 6px)));
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.28), transparent 30%, transparent 70%, rgb(52 77 89 / 0.22)),
+    linear-gradient(to right, color-mix(in srgb, var(--vert-sauge) 72%, var(--bleu-profond)) 0 4px, var(--vert-sauge) 9px);
+  clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%);
+  filter: drop-shadow(1px 1px 1px rgb(52 77 89 / 0.3));
+  animation: asomar 900ms var(--ease-salida) 2.9s both;
+}
+@keyframes asomar {
+  from { opacity: 0; translate: -70% 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- Front board (pivots around the spine) ---------- */
+.portada-tapa {
+  grid-area: 1 / 1;
+  display: grid;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--medio));
+}
+.portada-frente,
+.portada-dorso {
+  grid-area: 1 / 1;
+  border-radius: 3px 6px 6px 3px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.portada-frente {
+  --lomo-w: clamp(1.05rem, 5cqi, 1.6rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--lomo-w) 1fr;
+  overflow: hidden;
+  cursor: pointer;
+  /* Woven cloth relief as the top layer (background-blend-mode: mix-blend-mode
+     is unreliable inside a 3D rendering context). Behind the text the cloth is
+     never darker than the charter's sky blue (5.07:1 with the deep blue) and a
+     soft pool of light keeps ≥ 4.5:1 once the relief and the anti-aliasing of
+     the glyphs are rendered; the shade stays at the edges. */
+  background:
+    var(--textura-tela),
+    radial-gradient(ellipse 80% 60% at 12% 6%, rgb(255 255 255 / 0.2), transparent 60%),
+    radial-gradient(ellipse 78% 44% at 50% 60%, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.12) 60%, transparent),
+    linear-gradient(162deg, color-mix(in srgb, var(--bleu-ciel) 88%, white), var(--bleu-ciel) 50%);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset -1px 0 0 rgb(52 77 89 / 0.2),
+    inset 0 -1px 0 rgb(52 77 89 / 0.22),
+    inset -28px -28px 44px -34px rgb(52 77 89 / 0.16);
+}
+/* Quarter binding: sage leather wrapping onto the front, joint groove, gold fillet */
+.portada-lomo {
+  position: relative;
+  z-index: 1;
+  background:
+    var(--textura-cuero),
+    linear-gradient(to bottom,
+      transparent 9%, var(--or-doux) 9% calc(9% + 1.5px), transparent calc(9% + 1.5px) calc(91% - 1.5px),
+      var(--or-doux) calc(91% - 1.5px) 91%, transparent 91%),
+    linear-gradient(to right, transparent 50%, rgb(0 0 0 / 0.22) 56%, rgb(255 255 255 / 0.22) 63%, transparent 70%),
+    linear-gradient(to right, rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.12) 30%, transparent 50%),
+    var(--vert-sauge);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: 1.5px 0 0 var(--or-doux), 4px 0 7px -2px rgb(52 77 89 / 0.32);
+}
+
+/* Frame and content */
+.portada-marco {
+  position: relative;
+  margin: clamp(0.8rem, 4.2cqi, 1.4rem);
+  padding: clamp(1.3rem, 7cqi, 2.6rem) clamp(0.9rem, 5cqi, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.2rem, 1.2cqi, 0.45rem);
+  text-align: center;
+}
+/* Gold foil: metallic gradient, pressed into the cloth, catches the light */
+.marco-trazo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: brightness(var(--oro)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.5)) drop-shadow(0 -0.6px 0 rgb(52 77 89 / 0.35));
+  transition: filter 500ms ease-out;
+}
+.marco-regla {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: url(#oro-metal) var(--or-doux);
+  stroke-width: 1.6;
+}
+.marco-regla--interior {
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  stroke-width: 1.1;
+}
+.marco-regla rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazar 2s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+}
+.marco-regla--interior rect { animation-delay: 0.75s; }
+.marco-esquina {
+  position: absolute;
+  width: clamp(1.2rem, 6cqi, 1.9rem);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: none;
+  stroke: url(#oro-metal) var(--or-doux);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marco-esquina path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazar 1.1s ease-out 1.9s forwards;
+}
+.marco-esquina--tl { top: 11px; left: 11px; }
+.marco-esquina--tr { top: 11px; right: 11px; scale: -1 1; }
+.marco-esquina--bl { bottom: 11px; left: 11px; scale: 1 -1; }
+.marco-esquina--br { bottom: 11px; right: 11px; scale: -1 -1; }
+
+/* Sprig (shared by the cover and the half-title page) */
+.rama { height: auto; overflow: visible; }
+.rama-tallo {
+  fill: none;
+  stroke: var(--vert-sauge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazar 1s ease-out 1s forwards;
+}
+.rama-hoja,
+.rama-flor {
+  transform-box: fill-box;
+  opacity: 0;
+  scale: 0.2;
+}
+.rama-hoja {
+  fill: var(--vert-sauge);
+  transform-origin: left center;
+  animation: brotar 700ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(1.3s + var(--i) * 0.2s) forwards;
+}
+.rama-flor {
+  fill: url(#oro-metal) var(--or-doux);
+  transform-origin: center;
+  animation: brotar 600ms cubic-bezier(0.3, 1.8, 0.5, 1) 1.15s forwards;
+}
+.portada-rama { width: min(9.5rem, 46cqi); margin: auto 0 0.2rem; }
+
+/* Texts: deep blue ink, letterpress (pressed into the cloth) */
+.portada-titulo {
+  margin: 0.2rem 0 0;
+  font-size: clamp(2rem, 12.2cqi, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45), 0 -1px 1px rgb(52 77 89 / 0.16);
+}
+.portada-palabra {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.45em;
+  filter: blur(6px);
+  animation: palabra 1.1s var(--ease-salida) calc(1.55s + var(--i) * 0.14s) forwards;
+}
+@keyframes palabra { to { opacity: 1; translate: 0 0; filter: blur(0); } }
+
+.portada-nombres,
+.portada-filete,
+.portada-anios,
+.portada-fecha,
+.portada-lema,
+.portada-accion {
+  opacity: 0;
+  animation: surgir 1s var(--ease-salida) var(--retraso, 2s) forwards;
+}
+@keyframes surgir {
+  from { opacity: 0; translate: 0 14px; filter: blur(4px); }
+  to   { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+.portada-nombres {
+  --retraso: 2.15s;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 8cqi, 2.4rem);
+  line-height: 1.2;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.4);
+}
+.portada-filete {
+  --retraso: 2.35s;
+  position: relative;
+  width: clamp(4.5rem, 24cqi, 7rem);
+  height: 1.5px;
+  margin: clamp(0.45rem, 2.4cqi, 0.8rem) 0;
+  background: linear-gradient(to right, transparent, var(--oro-oscuro) 14%, var(--oro-claro) 50%, var(--oro-oscuro) 86%, transparent);
+  animation-name: filete;
+}
+.portada-filete::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, var(--oro-claro), var(--or-doux) 50%, var(--oro-oscuro));
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+@keyframes filete {
+  from { opacity: 0; scale: 0 1; }
+  to   { opacity: 1; scale: 1 1; }
+}
+.portada-anios {                  /* ≥ 24 px: large text, its fine hairlines stay legible */
+  --retraso: 2.5s;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 5.4cqi, 1.7rem);
+  line-height: 1.25;              /* a single line of figures */
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.35);
+}
+.portada-fecha {
+  --retraso: 2.62s;
+  font-size: max(1.2rem, min(4.4cqi, 1.3rem));       /* ≥ 19.2 px: sturdier strokes on the cloth */
+}
+.portada-lema {
+  --retraso: 2.74s;
+  margin: 0.3rem 0 auto;
+  font-style: italic;
+  font-size: max(1.2rem, min(4.4cqi, 1.3rem));       /* ≥ 19.2 px: sturdier strokes on the cloth */
+  text-wrap: balance;
+}
+.portada-accion {
+  --retraso: 3s;
+  position: relative;
+  z-index: 5;                     /* the control stays crisp above the cloth relief */
+  margin-top: clamp(1.2rem, 6cqi, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* "Toca para abrir": gold halo ring + passing glint */
+.portada-boton {
+  position: relative;
+  isolation: isolate;
+  padding: 0.8rem 2.1rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 26px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transition: background-color 200ms ease-out, transform 250ms var(--ease-salida), box-shadow 250ms ease-out;
+}
+.portada-boton > span { position: relative; z-index: 1; }
+.portada-boton::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  border: 1.5px solid var(--or-doux);
+  opacity: 0;
+  animation: anillo 3s ease-out 3.8s infinite;
+  pointer-events: none;
+}
+.portada-boton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: reflejo 5s ease-in-out 3.4s infinite;
+  pointer-events: none;
+}
+.portada-boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+@keyframes anillo {
+  0%   { opacity: 0.95; scale: 0.94; }
+  70%, 100% { opacity: 0; scale: 1.22; }
+}
+@keyframes reflejo {
+  0% { background-position: 130% 0; }
+  30%, 100% { background-position: -130% 0; }
+}
+
+/* Light that follows the pointer + glint at the end of the entrance */
+.portada-brillo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.16), transparent 50%);
+}
+.portada-brillo::after {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.42) 50%, transparent 58%);
+  translate: -70% 0;
+  animation: destello 1.6s cubic-bezier(0.5, 0, 0.3, 1) 3.1s forwards;
+}
+@keyframes destello { to { translate: 70% 0; } }
+
+/* Darkening of the cover as it turns away from the light */
+.portada-sombreado {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(to left, rgb(52 77 89 / 0.6), rgb(52 77 89 / 0.2));
+  opacity: 0;
+}
+
+/* Inside of the cover: the cloth turned in on three sides, the botanical
+   pastedown glued over it (it runs into the hinge: local right, the dorso is
+   turned over), a gold fillet on the turn-ins, the hinge in shade. */
+.portada-dorso {
+  --rempli: clamp(0.45rem, 2.2cqi, 0.75rem);
+  position: relative;
+  overflow: hidden;
+  transform: rotateY(180deg);
+  background:
+    var(--textura-tela),
+    linear-gradient(162deg,
+      color-mix(in srgb, var(--bleu-ciel) 88%, white) 0%,
+      var(--bleu-ciel) 46%,
+      color-mix(in srgb, var(--bleu-ciel) 94%, var(--bleu-profond)) 100%);
+  background-blend-mode: soft-light, normal;
+}
+.portada-dorso::before,
+.portada-dorso::after {
+  content: '';
+  position: absolute;
+}
+.portada-dorso::before {          /* pastedown */
+  inset: var(--rempli) 0 var(--rempli) var(--rempli);
+  background: var(--textura-papel), var(--motivo-guarda), var(--creme);
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 0 0 0.5px rgb(52 77 89 / 0.25), 0 1px 3px rgb(52 77 89 / 0.22);
+}
+.portada-dorso::after {           /* gold fillet 3 px out, hinge in shade */
+  inset: calc(var(--rempli) - 4px) -2px calc(var(--rempli) - 4px) calc(var(--rempli) - 4px);
+  border: 1px solid var(--or-doux);
+  border-right: 0;
+  background: linear-gradient(to left, rgb(52 77 89 / 0.32), rgb(52 77 89 / 0.08) 9%, transparent 16%);
+}
+
+.portada .mano-animada { margin-top: 0.5rem; }
+
+/* ---------- Opening (2600 ms) ---------- */
+.portada--abriendo { pointer-events: none; }
+.portada--abriendo .portada-libro { transform: perspective(1500px) rotateX(0deg) rotateY(0deg); }
+.portada--abriendo .portada-pivote { animation-play-state: paused; }
+.portada--abriendo .portada-tapa {
+  animation: abrir-portada 1500ms cubic-bezier(0.55, 0, 0.25, 1) 150ms forwards;
+}
+.portada--abriendo .portada-sombreado {
+  animation: oscurecer 750ms ease-in 150ms forwards;
+}
+.portada--abriendo .portada-interior::after {
+  animation: aclarar 1500ms ease-out 150ms both;
+}
+.portada--abriendo .portada-interior::before {
+  animation: resplandor 1000ms ease-out 1300ms forwards;
+}
+.portada--abriendo .portada-hoja--guarda {
+  animation: pasar-hoja 1250ms cubic-bezier(0.45, 0, 0.2, 1) 420ms both;
+}
+.portada--abriendo .portada-hoja--seda {
+  animation: pasar-hoja 1250ms cubic-bezier(0.45, 0, 0.2, 1) 640ms both;
+}
+.portada--abriendo .portada-hoja--guarda::after { animation: curvar 1250ms ease-in-out 420ms both; }
+.portada--abriendo .portada-hoja--seda::after { animation: curvar 1250ms ease-in-out 640ms both; }
+.portada--abriendo .portada-sombra {
+  animation: sombra-abrir 1500ms cubic-bezier(0.55, 0, 0.25, 1) 150ms forwards;
+}
+.portada--abriendo .portada-cinta,
+.portada--abriendo .portada-marcapaginas { animation: desvanecer 400ms ease-out forwards; }
+.portada--abriendo .portada-escenario {
+  animation: sumergirse 1100ms cubic-bezier(0.6, 0, 0.35, 1) 1500ms forwards;
+}
+.libro-app--abriendo .ambiente-polvo {
+  transition: opacity 1200ms ease-out;
+  opacity: 0;
+}
+.libro-app--abriendo .ambiente-halo { animation: desvanecer 1200ms ease-out forwards; }
+.libro-app--abriendo .ambiente-ramas { animation: ramas-irse 900ms ease-out forwards; }
+.portada--abriendo::after { animation: velo 800ms ease-in 1800ms forwards; }
+.portada--abriendo .mano-animada { visibility: hidden; }
+
+@keyframes abrir-portada {
+  from { transform: translateZ(var(--medio)) rotateY(0deg); }
+  to   { transform: translateZ(var(--medio)) rotateY(-168deg); }
+}
+@keyframes pasar-hoja {
+  from { opacity: 1; transform: translateZ(var(--z)) rotateY(0deg); }
+  to   { opacity: 1; transform: translateZ(var(--z-fin)) rotateY(var(--giro)); }
+}
+@keyframes curvar {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+@keyframes oscurecer { to { opacity: 0.9; } }
+@keyframes aclarar {
+  from { opacity: 0.85; }
+  to   { opacity: 0; }
+}
+@keyframes resplandor { to { opacity: 1; } }
+@keyframes sombra-abrir { to { scale: 1.9 1; translate: -75% -40%; opacity: 0.8; } }
+@keyframes ramas-irse {
+  from { opacity: 0.12; }
+  to   { opacity: 0; }
+}
+@keyframes sumergirse {
+  from { transform: none; opacity: 1; }
+  to   { transform: translateY(-2%) scale(2.4); opacity: 0; }
+}
+@keyframes velo { to { opacity: 1; } }
+
+/* Phones in portrait: a slightly taller book gives the text some air */
+@media (orientation: portrait) and (max-width: 600px) {
+  .portada-libro { aspect-ratio: 5 / 8; }
+}
+/* Short portrait screens (320 × 568…): tighter frame so that nothing scrolls */
+@media (orientation: portrait) and (max-height: 620px) {
+  .portada { padding-block: 0.9rem 2.6rem; }
+  .portada-marco { padding-block: 0.9rem; }
+  .portada-accion { margin-top: 0.8rem; }
+}
+/* Phones turned sideways: compact cover that fits the height (text stays ≥ 18 px) */
+@media (orientation: landscape) and (max-height: 560px) {
+  .portada { padding-block: 0.5rem 1.25rem; }
+  .portada-libro { --ancho: min(64vw, 30rem); aspect-ratio: auto; }
+  .portada-marco { margin: 0.6rem; padding-block: 0.9rem; gap: 0.1rem; }
+  .portada-rama, .portada-cinta { display: none; }
+  .portada-titulo { font-size: clamp(1.7rem, 7.5cqi, 2.3rem); }
+  .portada-nombres { font-size: 1.5rem; }
+  .portada-filete { margin-block: 0.3rem; }
+  .portada-anios { font-size: 1.5rem; }
+  .portada-accion { margin-top: 0.6rem; flex-direction: row; gap: 0.5rem; }
+  .portada .mano-animada { margin-top: 0; }
+}
+
+/* Reduced motion: static scene (still pose, no sway), everything visible at once */
+@media (prefers-reduced-motion: reduce) {
+  .portada *, .portada *::before, .portada *::after,
+  .ambiente *, .ambiente *::before, .ambiente *::after { animation-delay: 0s !important; }
+  .ambiente-polvo, .portada-brillo::after, .ambiente-halo::after { display: none; }
+  .portada-pivote { animation: none !important; }
+  .portada-libro { transform: perspective(none) rotateX(var(--rx0)) rotateY(var(--ry0)); transition: none; }
+  .portada-boton::before, .portada-boton::after { animation: none !important; opacity: 0; }
+  .portada-cinta { animation: aparecer 1s ease-out both !important; }   /* no sway */
+  .boton-pantalla--flotante { animation: none; }
+}
+
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Secondary buttons ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.boton--contorno {
+  background: transparent;
+  color: var(--bleu-profond);
+}
+.boton--contorno:hover:not(:disabled) { background: rgb(52 77 89 / 0.08); }
+.boton--icono {
+  padding: 0;
+  width: var(--cible-min);
+  height: var(--cible-min);
+}
+.boton--grande {
+  padding: 0.85rem 2rem;
+  font-size: 1.2rem;
+}
+.boton:disabled { opacity: 0.55; }
+.icono {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  fill: currentColor;
+}
+.icono-tachado { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ==========================================================================
+   Chapter pages (lib/libro/capitulos/, lib/components/): each chapter is a
+   page of the book, cream laid paper lit from the top left. On wide screens
+   the page is a sheet resting on the table. Moving to another chapter turns
+   a page (.volteo); the chapter then opens (sprig, title word by word, gold
+   rule). Blocks appear as the reader scrolls (.revelar) and photos develop
+   once loaded (.foto--cargada). Text: deep blue, ≥ 18 px, line height ≥ 1.5.
+   ========================================================================== */
+.libro-app--paginas {
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 120% 40rem at 12% 0%, rgb(255 255 255 / 0.5), transparent 70%),
+    var(--creme);
+  background-blend-mode: soft-light, normal, normal;
+}
+
+/* ---------- Retractable header ---------- */
+.encabezado {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem max(0.75rem, env(safe-area-inset-right)) 0.45rem max(0.75rem, env(safe-area-inset-left));
+  padding-top: max(0.45rem, env(safe-area-inset-top));
+  /* Nearly opaque instead of a backdrop blur: no blur recomputed on every
+     scroll frame (costly on phones), same look. */
+  background: linear-gradient(to bottom, rgb(249 245 238 / 0.98), rgb(243 235 221 / 0.97));
+  box-shadow: 0 1px 0 rgb(177 150 100 / 0.5), 0 12px 26px -22px rgb(52 77 89 / 0.7);
+  transition: transform 350ms var(--ease-salida);
+  animation: bajar-encabezado 700ms var(--ease-salida) 200ms backwards;
+}
+@keyframes bajar-encabezado { from { translate: 0 -100%; } }
+.encabezado--oculto { transform: translateY(-115%); }
+.encabezado-navegacion { display: flex; gap: 0.5rem; }
+.encabezado .boton--contorno {
+  border-width: 1.5px;
+  background: rgb(255 255 255 / 0.45);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 3px 8px -6px rgb(52 77 89 / 0.6);
+}
+.encabezado .boton--contorno:hover:not(:disabled) { background: rgb(255 255 255 / 0.8); }
+.encabezado-titulo { display: none; }
+.encabezado-progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(to right, var(--oro-oscuro), var(--or-doux) 60%, var(--oro-claro));
+  transform-origin: left center;
+  transform: scaleX(var(--progreso, 0));
+}
+/* Wide screens: the chapter title comes back once the page title is gone */
+@media (min-width: 56rem) {
+  .encabezado-titulo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    max-width: 36vw;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--police-titre);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.4rem;
+    opacity: 0;
+    translate: -50% 6px;
+    transition: opacity 300ms ease-out, translate 300ms var(--ease-salida);
+    pointer-events: none;
+  }
+  .encabezado--desplazado .encabezado-titulo { opacity: 1; translate: -50% 0; }
+}
+
+.encabezado-acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Full-screen toggle: computers and tablets only (phones: the browser bar
+   already hides itself, and iPhone does not allow it) */
+.boton-pantalla {
+  display: none;
+  min-width: var(--cible-min);
+  padding-inline: 0.5rem;
+}
+.boton-pantalla .icono { width: 1.5rem; height: 1.5rem; }
+.boton-pantalla[aria-pressed='true'] { background: rgb(255 255 255 / 0.8); }
+@media (min-width: 48rem) {
+  .boton-pantalla { display: inline-flex; }
+}
+/* Around the closed book: discreet, in the top right corner (the parent
+   selector beats the ambient layering rule, which sets position: relative) */
+.libro-app > .boton-pantalla--flotante {
+  position: fixed;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: max(0.9rem, env(safe-area-inset-right));
+  z-index: 6;
+  border-width: 1.5px;
+  background: rgb(255 255 255 / 0.72);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 14px -8px rgb(52 77 89 / 0.6);
+  animation: aparecer 800ms ease-out 3s both;
+  transition: opacity 300ms ease-out, background-color 200ms ease-out;
+}
+.boton-pantalla--flotante:hover { background: rgb(255 255 255 / 0.8); }
+.libro-app--abriendo .boton-pantalla--flotante { opacity: 0; pointer-events: none; }
+
+.control-musica {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.control-musica-volumen { width: clamp(5rem, 22vw, 8rem); }
+/* Phones: everything on one line (375 px and less) */
+@media (max-width: 26rem) {
+  .encabezado {
+    gap: 0.5rem;
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+  .encabezado-navegacion { gap: 0.35rem; }
+  .encabezado .boton--compacto { padding-inline: 0.7rem; }
+  .control-musica { gap: 0.35rem; }
+  .control-musica-volumen { width: clamp(4rem, 19vw, 8rem); }
+}
+/* 320 px: "Volver" keeps its arrow, its label stays for screen readers */
+@media (max-width: 22rem) {
+  .encabezado-navegacion .boton:first-child:not(:only-child) { min-width: var(--cible-min); padding-inline: 0.5rem; }
+  .encabezado-navegacion .boton:first-child:not(:only-child) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Sliders (chapter progress in the player, music volume): slim track, round thumb */
+.reproductor-progreso,
+.control-musica-volumen {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: var(--cible-min);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  --fondo-pista: rgb(52 77 89 / 0.3);
+}
+.reproductor-progreso {
+  /* played (deep blue) · already reached (light gold) · not yet heard */
+  --fondo-pista: linear-gradient(to right,
+    var(--bleu-profond) var(--actual, 0%),
+    color-mix(in srgb, var(--or-doux) 70%, white) var(--actual, 0%) var(--alcanzado, 0%),
+    rgb(52 77 89 / 0.16) var(--alcanzado, 0%));
+}
+.reproductor-progreso::-webkit-slider-runnable-track,
+.control-musica-volumen::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fondo-pista);
+}
+.reproductor-progreso::-moz-range-track,
+.control-musica-volumen::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fondo-pista);
+}
+.reproductor-progreso::-webkit-slider-thumb,
+.control-musica-volumen::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: calc(3px - 0.65rem);
+  border: 3px solid color-mix(in srgb, var(--creme) 40%, white);
+  border-radius: 50%;
+  background: var(--bleu-profond);
+  box-shadow: 0 0 0 1px var(--bleu-profond), 0 2px 6px rgb(52 77 89 / 0.45);
+}
+.reproductor-progreso::-moz-range-thumb,
+.control-musica-volumen::-moz-range-thumb {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 3px solid color-mix(in srgb, var(--creme) 40%, white);
+  border-radius: 50%;
+  background: var(--bleu-profond);
+  box-shadow: 0 0 0 1px var(--bleu-profond), 0 2px 6px rgb(52 77 89 / 0.45);
+}
+.reproductor-progreso:focus-visible,
+.control-musica-volumen:focus-visible {
+  outline: 3px solid var(--bleu-profond);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.reproductor-progreso:disabled,
+.control-musica-volumen:disabled { opacity: 0.45; cursor: default; }
+
+/* ---------- The page ---------- */
+.capitulo {
+  position: relative;
+  max-width: 46rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(5rem + env(safe-area-inset-top)) clamp(1.1rem, 5vw, 3.5rem) 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.capitulo--inicio { animation: aparecer 800ms ease-out both; }
+/* After a page turn the title waits for the sheet to pass; blocks already on
+   screen wait a little longer (Revelar.esperarHoja, capitulo_vista.dart). */
+.capitulo--adelante,
+.capitulo--atras { --retraso-pagina: 0.45s; }
+
+/* Wide screens: a sheet on the table, its spine edge in shade */
+@media (min-width: 60rem) {
+  .libro-app--paginas {                 /* a linen tablecloth under the page */
+    background:
+      var(--textura-tela),
+      radial-gradient(ellipse 70% 30rem at 50% 0%, rgb(255 255 255 / 0.35), transparent 70%),
+      color-mix(in srgb, var(--creme) 86%, var(--bleu-profond));
+    background-blend-mode: soft-light, normal, normal;
+  }
+  .capitulo {
+    padding-inline: 4rem;
+    background:
+      var(--textura-papel),
+      linear-gradient(to right, rgb(52 77 89 / 0.12), transparent 2.75rem),
+      radial-gradient(ellipse 110% 36rem at 15% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+      var(--creme);
+    background-blend-mode: soft-light, normal, normal, normal;
+    box-shadow: 0 0 0 1px rgb(177 150 100 / 0.22), 0 2px 6px rgb(52 77 89 / 0.08), 0 40px 80px -40px rgb(52 77 89 / 0.55);
+  }
+}
+
+/* Page turn: the previous page (a blank sheet) lifts and turns away,
+   uncovering the new one in a passing shade. Fixed over the page column. */
+.volteo {
+  position: fixed;
+  inset: 0 max(0px, calc(50% - 23rem));
+  z-index: 8;
+  pointer-events: none;
+  perspective: 2400px;
+  animation: volteo-sombra 1000ms ease-out forwards;
+}
+.volteo::before,
+.volteo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  animation: volteo-adelante 950ms cubic-bezier(0.5, 0.05, 0.3, 1) forwards;
+}
+.volteo::before {
+  background:
+    var(--textura-papel),
+    linear-gradient(to right, rgb(52 77 89 / 0.14), transparent 2.75rem),
+    radial-gradient(ellipse 110% 36rem at 15% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--creme);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: 0 0 50px rgb(52 77 89 / 0.25);
+}
+.volteo::after {                     /* the sheet darkens as it turns from the light */
+  background: linear-gradient(to left, rgb(52 77 89 / 0.5), rgb(52 77 89 / 0.1) 60%);
+  opacity: 0;
+  animation-name: volteo-adelante, volteo-oscurecer;
+}
+.volteo--atras::before,
+.volteo--atras::after { transform-origin: right center; animation-name: volteo-atras; }
+.volteo--atras::after {
+  background: linear-gradient(to right, rgb(52 77 89 / 0.5), rgb(52 77 89 / 0.1) 60%);
+  animation-name: volteo-atras, volteo-oscurecer;
+}
+@keyframes volteo-adelante { from { transform: rotateY(0deg); } to { transform: rotateY(-96deg); } }
+@keyframes volteo-atras { from { transform: rotateY(0deg); } to { transform: rotateY(96deg); } }
+@keyframes volteo-oscurecer { to { opacity: 1; } }
+@keyframes volteo-sombra {
+  0%   { background: rgb(52 77 89 / 0.16); visibility: visible; }
+  99%  { background: transparent; visibility: visible; }
+  100% { background: transparent; visibility: hidden; }
+}
+
+/* ---------- Chapter opening ---------- */
+.capitulo-encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding-top: clamp(0.5rem, 4svh, 2.5rem);
+  margin-bottom: 0.25rem;
+}
+.capitulo-rama {
+  --retraso-rama: calc(var(--retraso-pagina, 0s) + 0.1s);
+  width: min(8.5rem, 42vw);
+  margin-bottom: 0.6rem;
+}
+.capitulo-titulo {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.capitulo-titulo:focus { outline: none; }
+.capitulo-titulo:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 6px; border-radius: 4px; }
+.capitulo-palabra {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.4em;
+  filter: blur(5px);
+  animation: palabra 1s var(--ease-salida) calc(var(--retraso-pagina, 0s) + 0.25s + var(--i) * 0.09s) forwards;
+}
+.capitulo-subtitulo {
+  margin-top: 0.3rem;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 4.6vw, 1.7rem);
+  line-height: 1.3;
+  text-wrap: balance;
+  opacity: 0;
+  animation: surgir 1s var(--ease-salida) calc(var(--retraso-pagina, 0s) + 0.65s) forwards;
+}
+.capitulo-filete {
+  margin-top: 1rem;
+  animation: filete 1s var(--ease-salida) calc(var(--retraso-pagina, 0s) + 0.8s) both;
+}
+
+/* Gold rule with a diamond (chapter opening, access card) */
+.filete-oro {
+  position: relative;
+  width: clamp(4.5rem, 22vw, 7rem);
+  height: 1.5px;
+  background: linear-gradient(to right, transparent, var(--oro-oscuro) 14%, var(--oro-claro) 50%, var(--oro-oscuro) 86%, transparent);
+}
+.filete-oro::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, var(--oro-claro), var(--or-doux) 50%, var(--oro-oscuro));
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Sprig drawn quickly (chapter opening, transitions, end of chapter) */
+.rama--rapida .rama-tallo { animation-duration: 0.9s; animation-delay: var(--retraso-rama, 0.2s); }
+.rama--rapida .rama-flor { animation-delay: calc(var(--retraso-rama, 0.2s) + 0.1s); }
+.rama--rapida .rama-hoja { animation-delay: calc(var(--retraso-rama, 0.2s) + 0.3s + var(--i) * 0.15s); }
+
+/* ---------- End of chapter: sprig + "next" button ---------- */
+.capitulo-siguiente {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+  animation: surgir 900ms var(--ease-salida) both;
+}
+.capitulo-fin-rama { --retraso-rama: 0.1s; width: min(7rem, 36vw); }
+.mensajes-dejar { background: rgb(255 255 255 / 0.5); }
+/* The guest book form inside the book, under the fixed header */
+.libro-escribir { display: grid; padding-top: 4.5rem; }
+.capitulo-boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 0.6rem;
+  padding-inline: 2rem 1.7rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 24px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transition: background-color 200ms ease-out, transform 250ms var(--ease-salida), box-shadow 250ms ease-out;
+  animation: llamar 2.4s ease-out 0.9s 2;
+}
+.capitulo-boton > * { position: relative; z-index: 1; }
+.capitulo-boton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: destello-boton 1.4s ease-in-out 0.6s forwards;
+  pointer-events: none;
+}
+.capitulo-boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+.capitulo-flecha { transition: translate 250ms var(--ease-salida); }
+.capitulo-boton:hover .capitulo-flecha { translate: 3px 0; }
+@keyframes llamar {
+  0%   { box-shadow: 0 0 0 0 rgb(177 150 100 / 0.6), 0 12px 24px -12px rgb(52 77 89 / 0.85); }
+  70%, 100% { box-shadow: 0 0 0 14px rgb(177 150 100 / 0), 0 12px 24px -12px rgb(52 77 89 / 0.85); }
+}
+.capitulo-fin { height: 1px; }
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.boton--compacto {
+  padding: 0.45rem 0.85rem;
+  font-size: 1rem;
+  gap: 0.35rem;
+}
+
+/* ---------- Progressive reveal (on scroll) ---------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  /* Opacity and movement only (composited): no blur filter while scrolling. */
+  transition: opacity 900ms var(--ease-salida), transform 900ms var(--ease-salida);
+}
+.revelar--visible { opacity: 1; transform: none; }
+/* Animations inside a block wait until it is on screen */
+.revelar:not(.revelar--visible) *,
+.revelar:not(.revelar--visible) *::before,
+.revelar:not(.revelar--visible) *::after { animation-play-state: paused !important; }
+
+/* ---------- Photo: mounted on the page, never cropped ---------- */
+.foto {
+  --mat: clamp(0.55rem, 2.2vw, 0.85rem);
+  position: relative;
+  margin: 0;
+  align-self: center;
+  width: fit-content;
+  max-width: min(100%, 40rem);
+  padding: var(--mat);
+  background:
+    var(--textura-papel),
+    linear-gradient(160deg, color-mix(in srgb, var(--creme) 25%, white), color-mix(in srgb, var(--creme) 65%, white));
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    0 0 0 1px rgb(177 150 100 / 0.4),
+    0 1px 2px rgb(52 77 89 / 0.12),
+    0 6px 12px -6px rgb(52 77 89 / 0.2),
+    0 28px 46px -26px rgb(52 77 89 / 0.55);
+}
+.foto::after {                       /* gold corner brackets on the mat, outside the photo */
+  --l: clamp(0.7rem, 3vw, 1rem);
+  content: '';
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--or-doux), var(--or-doux)) top left / var(--l) 1.5px,
+    linear-gradient(var(--or-doux), var(--or-doux)) top left / 1.5px var(--l),
+    linear-gradient(var(--or-doux), var(--or-doux)) top right / var(--l) 1.5px,
+    linear-gradient(var(--or-doux), var(--or-doux)) top right / 1.5px var(--l),
+    linear-gradient(var(--or-doux), var(--or-doux)) bottom left / var(--l) 1.5px,
+    linear-gradient(var(--or-doux), var(--or-doux)) bottom left / 1.5px var(--l),
+    linear-gradient(var(--or-doux), var(--or-doux)) bottom right / var(--l) 1.5px,
+    linear-gradient(var(--or-doux), var(--or-doux)) bottom right / 1.5px var(--l);
+  background-repeat: no-repeat;
+}
+/* The frame wraps the photo: the size follows the real proportions
+   (width/height attributes), limited by the width and the screen height. */
+.foto img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 68svh;
+  object-fit: contain; /* never `cover`: faces preserved */
+}
+/* The photo develops once loaded (no pop-in); a soft shimmer meanwhile */
+.foto img,
+.polaroid img { opacity: 0; }
+.foto--cargada img { animation: revelar-foto 1.6s var(--ease-salida) forwards; }
+@keyframes revelar-foto {
+  0%   { opacity: 0; filter: blur(10px) sepia(0.6) brightness(1.15); }
+  40%  { opacity: 1; }
+  100% { opacity: 1; filter: none; }
+}
+.foto:not(.foto--cargada):has(> img)::before,
+.polaroid:not(.foto--cargada):has(> img)::before,
+.foto-reserva {
+  background:
+    linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%) 0 0 / 250% 100% no-repeat,
+    color-mix(in srgb, var(--bleu-ciel) 28%, var(--creme));
+  animation: brillo-reserva 1.8s ease-in-out infinite;
+}
+.foto:not(.foto--cargada):has(> img)::before,
+.polaroid:not(.foto--cargada):has(> img)::before {
+  content: '';
+  position: absolute;
+  inset: var(--mat, 0.65rem);
+  pointer-events: none;
+}
+@keyframes brillo-reserva { from { background-position: 130% 0, 0 0; } to { background-position: -130% 0, 0 0; } }
+.foto-reserva {
+  max-width: 100%;
+  width: min(38rem, 86vw, calc(68svh * (var(--proporcion, 4 / 3))));
+  aspect-ratio: var(--proporcion, 4 / 3);
+}
+.foto-error {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* ---------- Media player ---------- */
+.reproductor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.reproductor-pantalla {               /* the screen mounted like a photo */
+  position: relative;
+  width: 100%;
+  padding: clamp(0.45rem, 1.8vw, 0.7rem);
+  background:
+    var(--textura-papel),
+    linear-gradient(160deg, color-mix(in srgb, var(--creme) 25%, white), color-mix(in srgb, var(--creme) 65%, white));
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    0 0 0 1px rgb(177 150 100 / 0.4),
+    0 1px 2px rgb(52 77 89 / 0.12),
+    0 28px 46px -26px rgb(52 77 89 / 0.55);
+}
+.reproductor-video, .reproductor-reserva {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78svh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--bleu-ciel); /* bands in sky blue, never cropped */
+}
+.reproductor:fullscreen { justify-content: center; background: var(--bleu-ciel); padding: 1rem; }
+.reproductor:fullscreen .reproductor-pantalla { padding: 0; box-shadow: none; background: none; }
+.reproductor:fullscreen .reproductor-video { max-height: calc(100vh - 6rem); }
+
+.reproductor-inicio .boton {
+  gap: 0.6rem;
+  padding: 0.8rem 1.8rem 0.8rem 1.5rem;
+  font-size: 1.2rem;
+  box-shadow: 0 12px 24px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+.reproductor-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  width: min(100%, 36rem);
+  padding: 0.4rem 0.7rem;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.5), 0 10px 24px -18px rgb(52 77 89 / 0.7);
+  transition: box-shadow 300ms ease-out;
+}
+.reproductor--activo .reproductor-controles {
+  box-shadow: inset 0 0 0 1.5px var(--or-doux), 0 10px 24px -18px rgb(52 77 89 / 0.7);
+}
+.reproductor-alternar { min-width: 8.6rem; }
+.reproductor-progreso { flex: 1 1 10rem; min-width: 8rem; }
+.reproductor-tiempo {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--texte-taille);
+  white-space: nowrap;
+}
+.reproductor-cargando {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.indicador-carga--pequeno { width: 1.5rem; height: 1.5rem; border-width: 2px; }
+.reproductor-error {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+/* ---------- Narration ---------- */
+.narracion {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.narracion-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  font-size: clamp(1.2rem, 3.8vw, 1.35rem);
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
+  scroll-margin-bottom: 6rem;
+}
+.narracion-parrafo {
+  animation: revelar 1100ms var(--ease-salida) both;
+  scroll-margin-bottom: 6rem;
+}
+@keyframes desvanecer { to { opacity: 0; } }
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Text blocks ---------- */
+.capitulo-texto {
+  max-width: 36rem;
+  margin-inline: auto;
+  font-size: clamp(1.2rem, 3.8vw, 1.35rem);
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
+}
+.texto-progresivo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.texto-progresivo .capitulo-texto { text-align: start; }
+.titulo-seccion {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  text-align: center;
+  text-wrap: balance;
+}
+.titulo-seccion::after {             /* short tapered gold rule under the heading */
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 1.5px;
+  margin: 0.55rem auto 0;
+  background: linear-gradient(to right, transparent, var(--or-doux), transparent);
+}
+.fecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.fecha::before, .fecha::after {
+  content: '';
+  flex: 0 1 4.5rem;
+  height: 1.5px;
+  background: linear-gradient(to right, transparent, var(--oro-oscuro) 40%, var(--oro-claro));
+  transform-origin: right center;
+  animation: filete 1.1s var(--ease-salida) 0.35s both;
+}
+.fecha::after {
+  background: linear-gradient(to left, transparent, var(--oro-oscuro) 40%, var(--oro-claro));
+  transform-origin: left center;
+}
+.versiculo {
+  position: relative;
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  padding: 2.6rem clamp(1.2rem, 5vw, 2.5rem) 1.7rem;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.35);
+  box-shadow:
+    inset 0 0 0 1px rgb(177 150 100 / 0.5),
+    inset 0 0 0 5px rgb(255 255 255 / 0.3),
+    inset 0 0 0 6px rgb(177 150 100 / 0.3),
+    0 18px 36px -28px rgb(52 77 89 / 0.6);
+  text-align: center;
+}
+.versiculo::before {                 /* gold quotation marks astride the frame */
+  content: '';
+  position: absolute;
+  top: -1.15rem;
+  left: 50%;
+  width: 3.6rem;
+  height: 2.3rem;
+  translate: -50% 0;
+  padding: 0 0.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 42'%3E%3Cg fill='%23B19664'%3E%3Ccircle cx='12' cy='30' r='9.5'/%3E%3Cpath d='M3.2 28C2.5 15.5 9.5 6 22.5 2l2 4C15 10 11.5 17 12.5 24z'/%3E%3Ccircle cx='40' cy='30' r='9.5'/%3E%3Cpath d='M31.2 28C30.5 15.5 37.5 6 50.5 2l2 4C43 10 39.5 17 40.5 24z'/%3E%3C/g%3E%3C/svg%3E") center / 2.3rem auto no-repeat content-box, var(--creme);
+  background-clip: content-box, border-box;
+}
+.versiculo blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.8vw, 1.35rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.versiculo figcaption { margin-top: 1rem; }
+.versiculo cite {
+  font-family: var(--police-titre);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+.palabras-hijos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1.4rem 1.4rem 1.4rem 1.8rem;
+  border-radius: 3px 14px 14px 3px;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--vert-sauge) 16%, transparent), transparent 75%),
+    rgb(255 255 255 / 0.3);
+  box-shadow: inset 4px 0 0 var(--vert-sauge), 0 14px 30px -26px rgb(52 77 89 / 0.6); /* sage: decorative rule */
+  font-size: clamp(1.2rem, 3.8vw, 1.35rem);
+  line-height: 1.7;
+}
+.transicion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem 0 0.5rem;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5.2vw, 1.95rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.transicion-rama { --retraso-rama: 0.25s; width: min(7rem, 36vw); margin-bottom: 0.3rem; }
+.firma {
+  width: fit-content;
+  margin-left: auto;
+  padding-bottom: 1rem;
+  text-align: right;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  line-height: 1.4;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 142 20'%3E%3Cpath d='M2 14C20 4 34 4 48 10s30 8 50-2 32-6 40 2' fill='none' stroke='%23B19664' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") right bottom / min(9rem, 100%) auto no-repeat;
+}
+.album { display: flex; flex-direction: column; align-items: center; gap: 2.25rem; }
+.bloque-video { width: 100%; }
+
+/* ---------- Counter (ch. 2): three engraved plaques ---------- */
+.contador-celdas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 2vw, 1rem);
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.contador-celda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1.1rem 0.25rem 1rem;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgb(177 150 100 / 0.55),
+    inset 0 0 0 4px rgb(255 255 255 / 0.35),
+    inset 0 0 0 5px rgb(177 150 100 / 0.25),
+    0 12px 26px -20px rgb(52 77 89 / 0.7);
+}
+.revelar--visible .contador-celda { animation: surgir 900ms var(--ease-salida) both; }
+.revelar--visible .contador-celda:nth-child(2) { animation-delay: 0.12s; }
+.revelar--visible .contador-celda:nth-child(3) { animation-delay: 0.24s; }
+.contador-numero {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 7.5vw, 3.2rem);
+  line-height: 1.1;
+  white-space: nowrap; /* « 17.532 » on one line, even on a narrow phone */
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.contador-etiqueta { font-size: var(--texte-taille); }
+
+/* ---------- Three-strand rope (ch. 3) ---------- */
+.cuerda-triple { display: flex; justify-content: center; }
+.cuerda-triple svg { width: min(26rem, 92%); height: auto; overflow: visible; filter: drop-shadow(0 3px 3px rgb(52 77 89 / 0.18)); }
+.hebra {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+}
+.hebra-0 { stroke: var(--bleu-profond); }
+.hebra-1 { stroke: url(#oro-metal) var(--or-doux); }
+.hebra-2 { stroke: var(--vert-sauge); }
+.revelar--visible .hebra { animation: trazar 2.4s ease-in-out forwards; }
+.revelar--visible .hebra-1 { animation-delay: 0.35s; }
+.revelar--visible .hebra-2 { animation-delay: 0.7s; }
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+/* ---------- Tree (ch. 9) ---------- */
+.arbol { display: flex; justify-content: center; }
+.arbol svg { width: min(18rem, 80%); height: auto; }
+.arbol-tronco {
+  fill: none;
+  stroke: var(--bleu-profond);
+  stroke-opacity: 0.8;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arbol-hoja { fill: var(--vert-sauge); opacity: 0; scale: 0.2; transform-box: fill-box; transform-origin: center; }
+.arbol-hoja--oro { fill: url(#oro-metal) var(--or-doux); }
+.revelar--visible .arbol-hoja {
+  animation: brotar 600ms ease-out forwards;
+  animation-delay: calc(400ms + var(--i) * 45ms);
+}
+@keyframes brotar { to { opacity: 1; scale: 1; } }
+
+/* ---------- Envelope and letter (ch. 5 to 8) ---------- */
+.sobre, .regalo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.sobre-titulo {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 6.4vw, 2.3rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+.sobre-escena { display: flex; align-items: center; justify-content: center; gap: 0.35rem; width: 100%; }
+.sobre-dibujo {                       /* the open envelope shows its botanical liner */
+  position: relative;
+  width: min(21rem, 84vw);
+  aspect-ratio: 3 / 2;
+  margin-top: 1.25rem;
+  perspective: 900px;
+  border-radius: 6px;
+  background: var(--textura-papel), var(--motivo-guarda);
+  background-color: color-mix(in srgb, var(--creme) 75%, var(--bleu-ciel));
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 2px 3px rgb(52 77 89 / 0.15), 0 26px 40px -20px rgb(52 77 89 / 0.6);
+  animation: menear 4s ease-in-out 1.5s infinite;
+}
+.sobre-carta {
+  position: absolute;
+  inset: 7% 8% 9%;
+  z-index: 1;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 13px, rgb(52 77 89 / 0.13) 13px 14px) center 1.1rem / 72% 55% no-repeat,
+    var(--textura-papel),
+    color-mix(in srgb, var(--creme) 45%, white);
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow: 0 1px 3px rgb(52 77 89 / 0.25);
+}
+.sobre-cuerpo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  background:
+    var(--textura-papel),
+    linear-gradient(170deg, color-mix(in srgb, var(--bleu-ciel) 84%, white), var(--bleu-ciel) 60%, color-mix(in srgb, var(--bleu-ciel) 92%, var(--bleu-profond)));
+  background-blend-mode: soft-light, normal;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.sobre-solapa {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 58%;
+  z-index: 3;
+  transform-origin: top center;
+  background-image:
+    var(--textura-papel),
+    linear-gradient(to bottom, color-mix(in srgb, var(--bleu-ciel) 78%, white), color-mix(in srgb, var(--bleu-ciel) 94%, var(--bleu-profond)));
+  background-color: var(--bleu-ciel);
+  background-blend-mode: soft-light, normal;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sobre-sello {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 58%;
+  width: 3.8rem;
+  height: 3.8rem;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1.5px 1px rgb(52 77 89 / 0.38)) drop-shadow(0 5px 6px rgb(52 77 89 / 0.2));
+}
+.sobre--abriendo .sobre-dibujo { animation: none; }
+.sobre--abriendo .sobre-solapa { animation: abrir-solapa 560ms cubic-bezier(0.5, 0, 0.3, 1) 300ms forwards; }
+.sobre--abriendo .sobre-carta { animation: sacar-carta 450ms var(--ease-salida) 650ms forwards; }
+@keyframes abrir-solapa {
+  0%    { transform: rotateX(0); z-index: 3; }
+  49.9% { z-index: 3; }
+  50%   { z-index: 0; background-image: var(--textura-papel), var(--motivo-guarda); background-color: color-mix(in srgb, var(--creme) 75%, var(--bleu-ciel)); }
+  100%  { transform: rotateX(180deg); z-index: 0; background-image: var(--textura-papel), var(--motivo-guarda); background-color: color-mix(in srgb, var(--creme) 75%, var(--bleu-ciel)); }
+}
+@keyframes sacar-carta { to { transform: translateY(-42%); } }
+@keyframes menear {
+  0%, 82%, 100% { rotate: 0deg; }
+  86% { rotate: -1.6deg; }
+  90% { rotate: 1.4deg; }
+  94% { rotate: -0.8deg; }
+}
+
+/* Gold edge of the envelope and of its flap */
+.sobre-dibujo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 1.5px solid var(--or-doux);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.18);
+  pointer-events: none;
+}
+.sobre-filo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--or-doux);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* « Para René y Nelly », written on the envelope (≈ 5:1 on sky blue) */
+.sobre-destinatarios {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  z-index: 4;
+  margin: 0;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 5vw, 1.45rem);
+  line-height: 1.2;
+  color: var(--bleu-profond);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+/* Sprigs on each side (wide screens only: the envelope takes the phone's width) */
+.sobre-brin { display: none; flex: none; width: clamp(4.5rem, 11vw, 7.5rem); overflow: visible; margin-top: 1.25rem; }
+.sobre-brin--derecha { scale: -1 1; }
+.sobre-brin-tallo { fill: none; stroke: var(--vert-sauge); stroke-width: 1.6; stroke-linecap: round; }
+.sobre-brin-hoja {
+  fill: var(--vert-sauge);
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: brotar-hoja 600ms ease-out calc(300ms + var(--i) * 90ms) both;
+}
+.sobre-brin-flor { fill: var(--or-doux); }
+@keyframes brotar-hoja { from { opacity: 0; scale: 0; } }
+@media (min-width: 40rem) { .sobre-brin { display: block; } }
+
+/* Opening: the gold lines of the flap go with it */
+.sobre--abriendo .sobre-filo { animation: sobre-filo-fuera 200ms ease-out 250ms forwards; }
+@keyframes sobre-filo-fuera { to { opacity: 0; } }
+
+/* After the message: the letter folds, slides back in, the flap closes and the seal is pressed again */
+.carta--plegando { animation: plegar-carta 550ms ease-in forwards; }
+@keyframes plegar-carta {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: perspective(1200px) translateY(-1rem) rotateX(14deg) scale(0.82, 0.55); }
+}
+.sobre--cerrando .sobre-dibujo { animation: llegar-sobre 450ms var(--ease-salida) both; }
+.sobre--cerrando .sobre-carta { animation: guardar-carta 500ms ease-in-out 250ms both; }
+.sobre--cerrando .sobre-solapa { animation: cerrar-solapa 560ms cubic-bezier(0.5, 0, 0.3, 1) 700ms both; }
+.sobre--cerrando .sobre-filo { animation: aparecer 300ms ease-out 1200ms both; }
+.sobre--cerrando .sobre-sello { animation: sellar 800ms cubic-bezier(0.3, 1.35, 0.5, 1) 1150ms both; }
+@keyframes llegar-sobre { from { opacity: 0; transform: translateY(0.75rem) scale(0.96); } }
+@keyframes guardar-carta { from { transform: translateY(-42%); } to { transform: none; } }
+@keyframes cerrar-solapa {
+  0%    { transform: rotateX(180deg); z-index: 0; background-image: var(--textura-papel), var(--motivo-guarda); background-color: color-mix(in srgb, var(--creme) 75%, var(--bleu-ciel)); }
+  49.9% { z-index: 0; background-image: var(--textura-papel), var(--motivo-guarda); background-color: color-mix(in srgb, var(--creme) 75%, var(--bleu-ciel)); }
+  50%   { z-index: 3; }
+  100%  { transform: rotateX(0); z-index: 3; }
+}
+.sobre--leido .sobre-dibujo { animation: none; }
+.sobre-repetir { margin-top: 0.25rem; }
+.sobre--cerrando .sobre-repetir { animation: aparecer 400ms ease-out 1250ms both; }
+.sobre--cerrando .sobre-repetir:disabled { opacity: 1; }
+
+.accion-con-mano { display: flex; flex-direction: column; align-items: center; }
+.accion-con-mano .boton--pleno { box-shadow: 0 12px 24px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16); }
+
+/* The letter, unfolded: cotton paper, double gold rule */
+.carta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  padding: clamp(1.6rem, 6vw, 2.6rem) clamp(0.9rem, 4.5vw, 2rem) clamp(1.4rem, 5vw, 2.2rem);
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 90% 50% at 15% 0%, rgb(255 255 255 / 0.6), transparent 70%),
+    color-mix(in srgb, var(--creme) 55%, white);
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgb(177 150 100 / 0.45),
+    inset 0 0 0 6px rgb(255 255 255 / 0.35),
+    inset 0 0 0 7px rgb(177 150 100 / 0.35),
+    0 2px 4px rgb(52 77 89 / 0.12),
+    0 30px 54px -32px rgb(52 77 89 / 0.6);
+  transform-origin: top center;
+  animation: desplegar-carta 900ms var(--ease-salida) both;
+}
+@keyframes desplegar-carta {
+  from { opacity: 0; transform: perspective(1200px) translateY(-24px) rotateX(-12deg) scaleY(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+.carta-nombre { margin: 0; text-align: center; font-size: clamp(1.8rem, 6.5vw, 2.4rem); text-wrap: balance; }
+
+/* ---------- Gift (ch. 11) ---------- */
+.regalo-dibujo {
+  position: relative;
+  width: 13rem;
+  height: 12rem;
+  filter: drop-shadow(0 18px 16px rgb(52 77 89 / 0.25));
+  animation: menear 3.6s ease-in-out 1.2s infinite;
+}
+.regalo-caja, .regalo-tapa {
+  position: absolute;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 44%, var(--oro-oscuro) 44%, var(--oro-claro) 48%, var(--or-doux) 52%, var(--oro-oscuro) 56%, transparent 56%),
+    var(--textura-papel),
+    linear-gradient(160deg, color-mix(in srgb, var(--bleu-ciel) 80%, white), var(--bleu-ciel) 55%, color-mix(in srgb, var(--bleu-ciel) 90%, var(--bleu-profond)));
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+.regalo-caja { inset: auto 9% 0 9%; height: 66%; }
+.regalo-tapa {
+  inset: 22% 3% auto 3%;
+  height: 17%;
+  z-index: 1;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 6px -2px rgb(52 77 89 / 0.3);
+}
+.regalo-lazo { position: absolute; left: 50%; bottom: 100%; width: 0; height: 0; }
+.regalo-lazo::before, .regalo-lazo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  width: 2.7rem;
+  height: 1.8rem;
+  border: 5px solid var(--or-doux);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--oro-claro), 0 0 0 1px var(--oro-oscuro);
+}
+.regalo-lazo::before { right: -2px; rotate: 25deg; }
+.regalo-lazo::after { left: -2px; rotate: -25deg; }
+.regalo--abriendo .regalo-dibujo { animation: none; }
+.regalo--abriendo .regalo-tapa { animation: levantar-tapa 900ms ease-in forwards; }
+@keyframes levantar-tapa {
+  40% { transform: translateY(-30%) rotate(-6deg); opacity: 1; }
+  100% { transform: translateY(-120%) rotate(-16deg); opacity: 0; }
+}
+.regalo-revelado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: surgir 900ms var(--ease-salida) both;
+}
+.regalo-titulo { margin: 0; font-size: clamp(2.2rem, 8vw, 3rem); text-align: center; text-wrap: balance; }
+
+/* ---------- Cassette (ch. 10) ---------- */
+.casete-bloque { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; width: 100%; }
+.casete-etiqueta-superior {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5.2vw, 1.8rem);
+  text-align: center;
+}
+.casete {
+  position: relative;
+  width: min(22rem, 86vw);
+  aspect-ratio: 1.6;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 5% 8%, color-mix(in srgb, var(--bleu-profond) 60%, white) 0 3px, color-mix(in srgb, var(--bleu-profond) 70%, black) 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at 95% 8%, color-mix(in srgb, var(--bleu-profond) 60%, white) 0 3px, color-mix(in srgb, var(--bleu-profond) 70%, black) 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at 5% 92%, color-mix(in srgb, var(--bleu-profond) 60%, white) 0 3px, color-mix(in srgb, var(--bleu-profond) 70%, black) 3.5px 4.5px, transparent 5px),
+    radial-gradient(circle at 95% 92%, color-mix(in srgb, var(--bleu-profond) 60%, white) 0 3px, color-mix(in srgb, var(--bleu-profond) 70%, black) 3.5px 4.5px, transparent 5px),
+    linear-gradient(165deg, color-mix(in srgb, var(--bleu-profond) 82%, white), var(--bleu-profond) 38%, color-mix(in srgb, var(--bleu-profond) 82%, black));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 0 0 3px color-mix(in srgb, var(--bleu-profond) 72%, white),
+    0 2px 4px rgb(0 0 0 / 0.2),
+    0 26px 40px -20px rgb(52 77 89 / 0.75);
+}
+.casete-etiqueta {
+  position: absolute;
+  inset: 8% 7% auto 7%;
+  height: 30%;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--or-doux) 0 5px, transparent 5px),
+    repeating-linear-gradient(to bottom, transparent 0 11px, rgb(52 77 89 / 0.1) 11px 12px),
+    var(--textura-papel),
+    var(--creme);
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.4);
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+  color: var(--bleu-profond);
+}
+.casete-ventana {
+  position: absolute;
+  inset: 45% 17% auto 17%;
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-radius: 999px;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.55), transparent 45%),
+    rgb(243 235 221 / 0.85);
+  box-shadow: inset 0 2px 4px rgb(52 77 89 / 0.35);
+}
+.casete-cinta { flex: 1; height: 0.45rem; margin: 0 4%; background: rgb(52 77 89 / 0.55); border-radius: 2px; }
+.casete-bobina { width: 2.5rem; height: 2.5rem; }
+.bobina-borde { fill: rgb(52 77 89 / 0.15); stroke: var(--bleu-profond); stroke-width: 2.5; }
+.bobina-radio { stroke: var(--bleu-profond); stroke-width: 2.5; stroke-linecap: round; }
+.bobina-centro { fill: var(--creme); stroke: var(--bleu-profond); stroke-width: 2; }
+.casete--girando .casete-bobina { animation: girar 2.2s linear infinite; }
+.casete-base {
+  position: absolute;
+  inset: auto 22% 0 22%;
+  height: 16%;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bleu-profond) 70%, black), color-mix(in srgb, var(--bleu-profond) 80%, black));
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- Polaroids (ch. 4) and grandchildren (ch. 9) ---------- */
+.album-polaroid { display: flex; flex-direction: column; gap: 2.5rem; }
+.polaroid-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.75rem 1.25rem;
+}
+.polaroid {
+  position: relative;
+  margin: 0;
+  width: fit-content;
+  max-width: min(100%, 17rem);
+  padding: 0.65rem 0.65rem 2.4rem;
+  background:
+    var(--textura-papel),
+    linear-gradient(170deg, white, color-mix(in srgb, var(--creme) 40%, white));
+  background-blend-mode: soft-light, normal;
+  box-shadow: 0 0 0 1px rgb(177 150 100 / 0.25), 0 1px 2px rgb(52 77 89 / 0.15), 0 16px 28px -14px rgb(52 77 89 / 0.55);
+  transition: transform 350ms var(--ease-salida), box-shadow 350ms ease-out;
+}
+.polaroid::after {                   /* a strip of translucent tape */
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 4.6rem;
+  height: 1.45rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background:
+    linear-gradient(to right, rgb(255 255 255 / 0.35), transparent 20%, transparent 80%, rgb(255 255 255 / 0.35)),
+    rgb(130 156 131 / 0.38);
+  box-shadow: 0 1px 1px rgb(52 77 89 / 0.1);
+  pointer-events: none;
+}
+.polaroid--1::after { rotate: 4deg; background-color: rgb(177 150 100 / 0.36); }
+.polaroid--3::after { rotate: -5deg; background-color: rgb(177 150 100 / 0.36); }
+.polaroid--principal { max-width: min(100%, 26rem); }
+.polaroid--0 { rotate: -1.5deg; }
+.polaroid--1 { rotate: 1.2deg; }
+.polaroid--2 { rotate: -0.6deg; }
+.polaroid--3 { rotate: 1.8deg; }
+.revelar--visible .polaroid { animation: posar-polaroid 900ms var(--ease-salida) both; }
+.revelar--visible .polaroid--1 { animation-delay: 0.12s; }
+.revelar--visible .polaroid--2 { animation-delay: 0.24s; }
+.revelar--visible .polaroid--3 { animation-delay: 0.36s; }
+@keyframes posar-polaroid {
+  from { opacity: 0; translate: 0 -18px; scale: 1.06; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (hover: hover) {
+  .polaroid:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 0 0 1px rgb(177 150 100 / 0.25), 0 2px 4px rgb(52 77 89 / 0.15), 0 26px 38px -18px rgb(52 77 89 / 0.55);
+  }
+}
+.polaroid img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 46svh;
+  object-fit: contain; /* never cropped */
+}
+.polaroid--principal img { max-height: 60svh; }
+.polaroid .foto-reserva { width: min(15rem, 80vw); }
+
+.nietos-cuadricula {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+.nieto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  text-align: center;
+}
+.nieto .polaroid { max-width: 100%; padding-bottom: 0.65rem; }
+.nieto .polaroid::after { width: 3.4rem; height: 1.2rem; top: -0.55rem; }
+.nieto .polaroid img { max-height: 34svh; }
+.revelar--visible .nieto { animation: surgir 900ms var(--ease-salida) both; animation-delay: calc(var(--i) * 0.12s); }
+.nieto--abajo_derecha {
+  justify-content: center;
+  padding: 1rem 0.5rem;
+  border: 1.5px dashed rgb(177 150 100 / 0.75);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.3);
+}
+.nieto-nombre {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 4.6vw, 1.65rem);
+}
+.nieto-texto { font-style: italic; }
+.nieto-corazon {
+  width: 4.5rem;
+  height: auto;
+  fill: var(--vert-sauge);
+  stroke: var(--or-doux);
+  stroke-width: 2;
+  filter: drop-shadow(0 4px 4px rgb(52 77 89 / 0.2));
+  animation: latir 2.4s ease-in-out infinite;
+}
+@keyframes latir { 0%, 100% { scale: 1; } 12% { scale: 1.08; } 24% { scale: 1; } }
+
+/* ---------- Table of contents: the contents page of the book ---------- */
+.indice {
+  width: min(34rem, 92vw);
+  max-height: 88svh;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 90% 50% at 15% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+    var(--creme);
+  background-blend-mode: soft-light, normal, normal;
+  color: var(--bleu-profond);
+  box-shadow: 0 2px 4px rgb(52 77 89 / 0.15), 0 34px 80px -28px rgb(52 77 89 / 0.65);
+  overflow: auto;
+}
+.indice[open] { animation: abrir-indice 500ms var(--ease-salida) both; }
+@keyframes abrir-indice {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+.indice::backdrop {
+  background: rgb(52 77 89 / 0.42);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: aparecer 350ms ease-out;
+}
+.indice-marco {
+  position: relative;
+  margin: 0.7rem;
+  padding: 1.5rem clamp(0.9rem, 4vw, 1.75rem) 1.4rem;
+}
+.indice .marco-regla rect { animation-duration: 1s; animation-delay: 0.1s; }
+.indice .marco-regla--interior rect { animation-delay: 0.2s; }
+.indice .marco-esquina { width: 1.3rem; }
+.indice .marco-esquina path { animation-duration: 0.6s; animation-delay: 0.6s; }
+.indice-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(177 150 100 / 0.5);
+}
+.indice-titulo { margin: 0; font-size: 2.3rem; }
+.indice-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.indice-lista li { animation: surgir 600ms var(--ease-salida) calc(0.15s + var(--i) * 0.05s) both; }
+.indice-enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: var(--cible-min);
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bleu-profond);
+  font-family: var(--police-titre);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, padding-left 250ms var(--ease-salida);
+}
+.indice-enlace::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  rotate: 45deg;
+  background: linear-gradient(135deg, var(--oro-claro), var(--or-doux) 50%, var(--oro-oscuro));
+}
+.indice-enlace:hover { background: rgb(52 77 89 / 0.06); padding-left: 1.05rem; }
+.indice-enlace:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 2px; }
+.indice-enlace--actual { background: rgb(177 150 100 / 0.16); box-shadow: inset 3px 0 0 var(--or-doux); }
+.indice-enlace--actual::before { background: var(--bleu-profond); }
+/* Once the book is finished: « Libro de mensajes », « Noche en familia » */
+.indice-lista--extra {
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgb(177 150 100 / 0.5);
+}
+.indice-enlace--extra { font-style: italic; }
+
+/* Reduced motion: no page turn, everything in place at once */
+@media (prefers-reduced-motion: reduce) {
+  .volteo { display: none; }
+  .revelar { filter: none; }
+  .capitulo *, .capitulo *::before, .capitulo *::after,
+  .indice *, .encabezado { animation-delay: 0s !important; }
+  .foto img, .polaroid img { filter: none !important; }
+  .sobre-dibujo, .regalo-dibujo { animation: none !important; }
+  .sobre-brin-hoja, .carta--plegando, .sobre--cerrando * { animation: none !important; }
+}
+
+/* ==========================================================================
+   Back cover (lib/libro/contraportada.dart): the mirror of the cover.
+   Out of a cream veil, the book lies open at its last page, the inside of
+   the back board on the right. The board swings over around the spine (the
+   right edge of the closed back cover) while the view centres on the book
+   (≈ 1.9 s); then the gold frame, the sprig and the final words appear, and
+   the book floats in the window light. "Volver a vivir esta historia": the
+   book turns over (750 ms, must match _duracionVuelta in contraportada.dart).
+   ========================================================================== */
+.contraportada {
+  --tela-canto: color-mix(in srgb, var(--bleu-ciel) 70%, var(--bleu-profond));
+  --papel-linea: color-mix(in srgb, var(--creme) 80%, var(--or-doux));
+  --ancho: max(min(17.5rem, 90vw), min(90vw, 30rem, calc((100svh - 21rem) * 0.7)));
+  --s0: 0.5;                        /* scale of the open spread at the start */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(1.6rem, 5svh, 2.6rem);
+  padding: clamp(1.5rem, 6svh, 4rem) 1rem clamp(2rem, 7svh, 4.5rem);
+  overflow: clip;
+  isolation: isolate;
+}
+@media (min-width: 40rem) { .contraportada { --s0: 0.66; } }
+@media (min-width: 64rem) { .contraportada { --s0: 0.8; } }
+/* The last page we come from, dissolving into the scene */
+.contraportada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--creme);
+  pointer-events: none;
+  animation: desvanecer 800ms ease-out 100ms both;
+}
+
+/* The camera follows the closing: open spread centred, then the closed book */
+.contraportada-escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: centrar-libro 1.55s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+@keyframes centrar-libro {
+  from { translate: calc(var(--ancho) * var(--s0) * -0.5) 0; scale: var(--s0); }
+}
+
+/* Shadow on the table, breathing with the float (as under the cover) */
+.contraportada-sombra {
+  position: absolute;
+  left: 48%;
+  top: 100%;
+  width: 86%;
+  height: clamp(1.6rem, 7%, 3rem);
+  translate: -50% -40%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(52 77 89 / 0.46) 0%, rgb(52 77 89 / 0.16) 45%, transparent 72%);
+  filter: blur(5px);
+  animation: aparecer 800ms ease-out 1.6s both, sombra-flotar 7s ease-in-out 2.4s infinite;
+}
+.contraportada-sombra::before {
+  content: '';
+  position: absolute;
+  inset: 32% 16%;
+  border-radius: 50%;
+  background: rgb(52 77 89 / 0.3);
+  filter: blur(5px);
+}
+
+/* The book. Perspective only while the board turns: at rest the text stays
+   rasterized at full resolution (see .portada-libro). */
+.contraportada-libro {
+  position: relative;
+  display: grid;
+  width: var(--ancho);
+  min-height: calc(var(--ancho) * 10 / 7);   /* grows if the text requires it (zoom) */
+  container-type: inline-size;
+  perspective-origin: 100% 50%;
+  animation: perspectiva 2s linear both, flotar 7s ease-in-out 2.4s infinite;
+}
+@keyframes perspectiva {
+  0%, 99% { perspective: 2400px; }
+  100% { perspective: none; }
+}
+
+/* Last page, under the board; page block edges and the front board below */
+.contraportada-pagina {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 5px 2px 2px 5px;
+  background:
+    var(--textura-papel),
+    linear-gradient(to left, rgb(52 77 89 / 0.18), transparent 2.6rem),
+    radial-gradient(ellipse at 40% 30%, color-mix(in srgb, var(--creme) 55%, white), transparent 70%),
+    var(--creme);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow:
+    0 1px 0 var(--papel-linea), 0 2px 0 var(--creme), 0 3px 0 var(--papel-linea),
+    0 4px 0 var(--creme), 0 5px 0 var(--papel-linea), 0 6px 0 var(--creme),
+    0 8.5px 0 var(--tela-canto),
+    0 34px 56px -26px rgb(52 77 89 / 0.6), 0 14px 22px -12px rgb(52 77 89 / 0.32);
+}
+.contraportada-pagina::after {     /* shade cast by the board as it comes over */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to left, rgb(52 77 89 / 0.55), rgb(52 77 89 / 0.12));
+  opacity: 0;
+  animation: sombra-tapa 1.35s ease-in 0.5s both;
+}
+@keyframes sombra-tapa { 85%, 100% { opacity: 1; } }
+.contraportada-pagina-filete { opacity: 0.75; }
+
+/* Back board: pivots around the spine, from open (on the right) to closed */
+.contraportada-tapa {
+  grid-area: 1 / 1;
+  display: grid;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  animation: cerrar-tapa 1.4s cubic-bezier(0.5, 0.05, 0.3, 1) 0.5s backwards;
+}
+@keyframes cerrar-tapa {
+  from { transform: rotateY(180deg); }
+  to   { transform: rotateY(0deg); }
+}
+.contraportada-frente,
+.contraportada-dorso {
+  grid-area: 1 / 1;
+  border-radius: 6px 3px 3px 6px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Inside of the board: cloth turn-ins, botanical pastedown running into the
+   hinge (local left once open), hinge in shade */
+.contraportada-dorso {
+  --rempli: clamp(0.45rem, 2.2cqi, 0.75rem);
+  position: relative;
+  overflow: hidden;
+  transform: rotateY(180deg);
+  background:
+    var(--textura-tela),
+    linear-gradient(162deg, color-mix(in srgb, var(--bleu-ciel) 88%, white), var(--bleu-ciel) 46%,
+      color-mix(in srgb, var(--bleu-ciel) 94%, var(--bleu-profond)));
+  background-blend-mode: soft-light, normal;
+}
+.contraportada-dorso::before,
+.contraportada-dorso::after {
+  content: '';
+  position: absolute;
+}
+.contraportada-dorso::before {
+  inset: var(--rempli) var(--rempli) var(--rempli) 0;
+  background:
+    linear-gradient(to right, rgb(52 77 89 / 0.3), rgb(52 77 89 / 0.06) 9%, transparent 16%),
+    var(--textura-papel), var(--motivo-guarda), var(--creme);
+  background-blend-mode: normal, soft-light, normal, normal;
+  box-shadow: 0 0 0 0.5px rgb(52 77 89 / 0.25), 0 1px 3px rgb(52 77 89 / 0.22);
+}
+.contraportada-dorso::after {      /* the board darkens as it stands up */
+  inset: 0;
+  background: linear-gradient(to left, rgb(52 77 89 / 0.5), rgb(52 77 89 / 0.15));
+  opacity: 0;
+  animation: sombra-tapa 0.75s ease-in 0.5s both;
+}
+
+/* Outside: the same woven sky-blue cloth as the cover, leather spine on the right */
+.contraportada-frente {
+  --lomo-w: clamp(1.05rem, 5cqi, 1.6rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--lomo-w);
+  background:
+    var(--textura-tela),
+    radial-gradient(ellipse 80% 60% at 12% 6%, rgb(255 255 255 / 0.2), transparent 60%),
+    radial-gradient(ellipse 78% 50% at 46% 50%, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.12) 60%, transparent),
+    linear-gradient(162deg, color-mix(in srgb, var(--bleu-ciel) 88%, white), var(--bleu-ciel) 50%);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    inset 1px 0 0 rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 rgb(52 77 89 / 0.22),
+    inset -28px -28px 44px -34px rgb(52 77 89 / 0.16),
+    0 2px 0 var(--tela-canto);
+}
+.contraportada-frente:focus { outline: none; }
+.contraportada-frente:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 6px; }
+.contraportada-lomo {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  border-radius: 0 3px 3px 0;
+  background:
+    var(--textura-cuero),
+    linear-gradient(to bottom,
+      transparent 9%, var(--or-doux) 9% calc(9% + 1.5px), transparent calc(9% + 1.5px) calc(91% - 1.5px),
+      var(--or-doux) calc(91% - 1.5px) 91%, transparent 91%),
+    linear-gradient(to left, transparent 50%, rgb(0 0 0 / 0.22) 56%, rgb(255 255 255 / 0.22) 63%, transparent 70%),
+    linear-gradient(to left, rgb(0 0 0 / 0.26), rgb(255 255 255 / 0.12) 30%, transparent 50%),
+    var(--vert-sauge);
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: -1.5px 0 0 var(--or-doux), -4px 0 7px -2px rgb(52 77 89 / 0.32);
+}
+.contraportada-brillo {            /* glint across the cloth once the text is there */
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.contraportada-brillo::after {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.4) 50%, transparent 58%);
+  translate: -70% 0;
+  animation: destello 1.6s cubic-bezier(0.5, 0, 0.3, 1) 3.5s forwards;
+}
+.contraportada-sombreado {         /* the board lightens as it lands, facing the light */
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to left, rgb(52 77 89 / 0.5), rgb(52 77 89 / 0.2));
+  opacity: 0;
+  animation: aclarar-tapa 1.4s ease-out 0.5s backwards;
+}
+@keyframes aclarar-tapa {
+  from, 50% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Frame and final words: deep blue ink pressed into the cloth */
+.contraportada-marco {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  margin: clamp(0.8rem, 4.2cqi, 1.4rem);
+  padding: clamp(1.4rem, 7.5cqi, 2.6rem) clamp(0.9rem, 5.5cqi, 1.9rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.6cqi, 1rem);
+  text-align: center;
+}
+.contraportada .marco-regla rect { animation-duration: 1.5s; animation-delay: 1.75s; }
+.contraportada .marco-regla--interior rect { animation-delay: 1.95s; }
+.contraportada .marco-esquina path { animation-delay: 2.75s; }
+.contraportada-rama { --retraso-rama: 2.05s; width: min(8.5rem, 40cqi); margin-bottom: 0.2rem; }
+.contraportada-texto,
+.contraportada-firma,
+.contraportada-fecha {
+  margin: 0;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45), 0 -1px 1px rgb(52 77 89 / 0.16);
+  opacity: 0;
+  animation: surgir 1.1s var(--ease-salida) var(--retraso) forwards;
+}
+.contraportada-texto {
+  --retraso: calc(2.35s + var(--i) * 0.4s);
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 7cqi, 1.95rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.contraportada-filete {
+  width: clamp(4.5rem, 24cqi, 7rem);
+  margin: 0.35rem 0 0.15rem;
+  animation: filete 1s var(--ease-salida) 3.1s both;
+}
+.contraportada-firma {
+  --retraso: 3.25s;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 5.8cqi, 1.6rem);
+  line-height: 1.4;
+}
+.contraportada-fecha {
+  --retraso: 3.45s;
+  font-size: max(1.125rem, min(4.4cqi, 1.25rem));
+  letter-spacing: 0.03em;
+}
+
+/* "Volver a vivir esta historia": on the table, under the book; then
+   « Libro de mensajes » and « Noche en familia », quieter */
+.contraportada-accion {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: stretch;
+  gap: 0.75rem;
+  width: min(100%, 22rem);
+  animation: surgir 1s var(--ease-salida) 3.7s both;
+}
+.contraportada-extra {
+  border-width: 1.5px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 14px -9px rgb(52 77 89 / 0.55);
+  animation: surgir 900ms var(--ease-salida) calc(4s + var(--j, 0) * 0.15s) both;
+}
+.contraportada-extra + .contraportada-extra { --j: 1; }
+.contraportada-extra:hover:not(:disabled) { background: rgb(255 255 255 / 0.85); }
+.contraportada-icono { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+
+.contraportada-boton { text-wrap: balance; }
+/* Short screens (320 × 568): tighter spacing, everything on one screen */
+@media (orientation: portrait) and (max-height: 680px) {
+  .contraportada { gap: 1.1rem; padding-block: 0.9rem 1.2rem; }
+}
+
+/* The book turns over, then the cover comes back */
+.contraportada--volviendo .contraportada-libro {
+  animation: dar-vuelta 750ms cubic-bezier(0.55, 0, 0.75, 0.25) forwards;
+}
+@keyframes dar-vuelta {
+  from { transform: perspective(1800px) rotateY(0deg); opacity: 1; filter: blur(0); }
+  to   { transform: perspective(1800px) translateY(-14px) rotateY(-92deg) scale(0.96); opacity: 0; filter: blur(3px); }
+}
+.contraportada--volviendo .contraportada-sombra { animation: desvanecer 500ms ease-out forwards; }
+.contraportada--volviendo .contraportada-accion { animation: desvanecer 300ms ease-out forwards; }
+
+/* Phones in landscape: the action beside the book, the page scrolls */
+@media (orientation: landscape) and (max-height: 560px) {
+  .contraportada {
+    --ancho: max(17.5rem, min(46vw, 24rem));
+    grid-auto-flow: column;
+    align-items: center;
+    column-gap: 2.5rem;
+  }
+}
+
+/* Reduced motion: the book closed and still, everything in place at once */
+@media (prefers-reduced-motion: reduce) {
+  .contraportada::after,
+  .contraportada-dorso,
+  .contraportada-pagina::after,
+  .contraportada-sombreado,
+  .contraportada-brillo { display: none; }
+  .contraportada-escenario,
+  .contraportada-tapa { animation: none !important; }
+  .contraportada *, .contraportada *::before, .contraportada *::after { animation-delay: 0s !important; }
+}
+
+/* ---------- Reduced motion: static versions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .mano-animada, .nieto-corazon, .casete-bobina { animation: none !important; }
+  .revelar { transform: none; }
+  .indicador-carga { animation: none !important; border-color: var(--or-doux); }
+}
+
+/* ==========================================================================
+   Family access screen (lib/components/acceso.dart): an invitation card in
+   cotton paper on the same table as the book, a sky-blue envelope under it,
+   sealed with sage wax. Entrance ≈ 1.9 s. Once the code is accepted
+   (.acceso--concedido) the seal breaks and the card leaves: gone at 880 ms
+   (must match _duracionSalidaAcceso in libro_page.dart).
+   ========================================================================== */
+.acceso-escena {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(3rem, 9svh, 5rem) max(1rem, env(safe-area-inset-right)) clamp(1.5rem, 6svh, 3.5rem) max(1rem, env(safe-area-inset-left));
+  overflow-x: clip;                 /* the tilted envelope never widens the page */
+}
+.acceso-pila {
+  position: relative;
+  width: min(100%, 27rem);
+  display: grid;
+  animation: posar-tarjeta 950ms var(--ease-salida) both;
+}
+@keyframes posar-tarjeta {
+  from { opacity: 0; transform: perspective(1200px) translateY(44px) rotateX(14deg) scale(0.96); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* Envelope: sky-blue laid paper, peeking out under the card */
+.acceso-sobre {
+  position: absolute;
+  inset: 1.6rem -0.4rem -0.75rem 0.85rem;
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    linear-gradient(to top left, transparent calc(50% - 0.5px), rgb(52 77 89 / 0.12) 50%, transparent calc(50% + 0.5px)) bottom left / 50% 36% no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgb(52 77 89 / 0.12) 50%, transparent calc(50% + 0.5px)) bottom right / 50% 36% no-repeat,
+    linear-gradient(160deg, color-mix(in srgb, var(--bleu-ciel) 78%, white), var(--bleu-ciel) 55%, color-mix(in srgb, var(--bleu-ciel) 92%, var(--bleu-profond)));
+  background-blend-mode: soft-light, normal, normal, normal;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 1px 2px rgb(52 77 89 / 0.18), 0 18px 32px -14px rgb(52 77 89 / 0.4);
+  rotate: 1.8deg;
+  animation: sobre 1100ms var(--ease-salida) 120ms both;
+}
+@keyframes sobre {
+  from { rotate: 0deg; translate: -6px -14px; }
+  to   { rotate: 1.8deg; translate: 0 0; }
+}
+
+/* The card: cotton paper lit from the top left, a few layers of shadow for its thickness */
+.acceso {
+  --sello: clamp(4.5rem, 21cqi, 5.5rem);
+  --margen-marco: clamp(0.65rem, 3.2cqi, 0.95rem);
+  position: relative;
+  container-type: inline-size;
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 95% 55% at 12% 0%, rgb(255 255 255 / 0.6), transparent 70%),
+    linear-gradient(172deg, color-mix(in srgb, var(--creme) 45%, white), color-mix(in srgb, var(--creme) 75%, white) 65%, color-mix(in srgb, var(--creme) 92%, white));
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 0 0 1px rgb(177 150 100 / 0.26),
+    0 1px 1px rgb(52 77 89 / 0.12),
+    0 3px 6px -2px rgb(52 77 89 / 0.16),
+    0 18px 32px -14px rgb(52 77 89 / 0.34),
+    0 44px 70px -32px rgb(52 77 89 / 0.38);
+  text-align: center;
+}
+.acceso-marco {
+  position: relative;
+  margin: var(--margen-marco);
+  padding: calc(var(--sello) * 0.4 + 0.9rem - var(--margen-marco)) clamp(1rem, 6.5cqi, 2rem) clamp(1.3rem, 6.5cqi, 2rem);
+}
+.acceso-presentacion {
+  display: grid;
+  justify-items: center;
+}
+
+/* Gold frame: drawn faster than on the cover */
+.acceso .marco-regla rect { animation-duration: 1.4s; animation-delay: 0.3s; }
+.acceso .marco-regla--interior rect { animation-delay: 0.45s; }
+.acceso .marco-esquina { width: clamp(1.1rem, 5.5cqi, 1.6rem); }
+.acceso .marco-esquina path { animation-duration: 0.8s; animation-delay: 1.05s; }
+
+/* Sage wax seal, astride the top edge of the card */
+.acceso-sello {
+  position: absolute;
+  z-index: 2;
+  top: calc(-1 * var(--margen-marco) - var(--sello) / 2);
+  left: calc(50% - var(--sello) / 2);
+  width: var(--sello);
+  height: var(--sello);
+  filter: drop-shadow(0 1.5px 1px rgb(52 77 89 / 0.38)) drop-shadow(0 6px 7px rgb(52 77 89 / 0.2));
+  animation: sellar 800ms cubic-bezier(0.3, 1.35, 0.5, 1) 0.35s both;
+}
+@keyframes sellar {
+  0%   { opacity: 0; transform: translateY(-28px) scale(1.45); }
+  55%  { opacity: 1; transform: translateY(0) scale(0.93); }
+  100% { opacity: 1; transform: none; }
+}
+.sello { display: block; overflow: visible; }
+.sello-c0 { stop-color: color-mix(in srgb, var(--vert-sauge) 52%, white); }
+.sello-c1 { stop-color: var(--vert-sauge); }
+.sello-c2 { stop-color: color-mix(in srgb, var(--vert-sauge) 70%, var(--bleu-profond)); }
+.sello-cera { fill: url(#sello-luz) var(--vert-sauge); }
+.sello-hueco {
+  fill: color-mix(in srgb, var(--vert-sauge) 90%, var(--bleu-profond));
+  stroke: url(#sello-pared) var(--vert-sauge);
+  stroke-width: 2.4;
+}
+.sello-emblema {
+  color: color-mix(in srgb, var(--vert-sauge) 88%, white);
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sello-emblema--luz { color: color-mix(in srgb, var(--vert-sauge) 38%, white); }
+.sello-emblema--sombra { color: color-mix(in srgb, var(--vert-sauge) 55%, var(--bleu-profond)); }
+.sello-brillo { fill: white; opacity: 0.14; }
+.sello-mitad {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Title, gold rule, words of welcome */
+.acceso-destinatarios {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  word-spacing: 0.3em;              /* keeps « René y Nelly » readable in capitals */
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--or-doux) 55%, black);   /* ≈ 6:1 on the card */
+  opacity: 0;
+  animation: surgir 900ms var(--ease-salida) 0.4s forwards;
+}
+.acceso-titulo {
+  margin: 0;
+  font-size: clamp(2.05rem, 11.2cqi, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.acceso-palabra {
+  display: inline-block;
+  opacity: 0;
+  translate: 0 0.45em;
+  filter: blur(6px);
+  animation: palabra 1s var(--ease-salida) calc(0.45s + var(--i) * 0.1s) forwards;
+}
+.acceso-filete {                   /* base: .filete-oro */
+  width: clamp(4.5rem, 24cqi, 6.5rem);
+  margin: clamp(0.8rem, 3.6cqi, 1.05rem) 0;
+  opacity: 0;
+  animation: filete 900ms var(--ease-salida) 0.7s forwards;
+}
+.acceso-texto {
+  max-width: 22em;
+  line-height: 1.55;
+  text-wrap: balance;
+  opacity: 0;
+  animation: surgir 900ms var(--ease-salida) 0.8s forwards;
+}
+
+/* Form: labels above, recessed fields, the code in spaced figures */
+.acceso-formulario {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.15rem;
+  margin-top: clamp(1.4rem, 6.5cqi, 1.9rem);
+  text-align: start;
+}
+.acceso-campo,
+.acceso-accion {
+  opacity: 0;
+  animation: surgir 900ms var(--ease-salida) calc(0.9s + var(--i) * 0.1s) forwards;
+}
+.acceso-campo label { letter-spacing: 0.01em; }
+.acceso .campo input {
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid rgb(52 77 89 / 0.78);
+  border-radius: 12px;
+  background: linear-gradient(to bottom, rgb(52 77 89 / 0.05), transparent 45%), color-mix(in srgb, var(--creme) 25%, white);
+  box-shadow: inset 0 1.5px 3px rgb(52 77 89 / 0.14), 0 1px 0 rgb(255 255 255 / 0.9);
+  transition: border-color 200ms ease-out, box-shadow 250ms ease-out;
+}
+.acceso .campo input:hover { border-color: var(--bleu-profond); }
+.acceso .campo input:focus-visible {
+  border-color: var(--bleu-profond);
+  outline: 3px solid var(--bleu-profond);
+  outline-offset: 2px;
+  box-shadow: inset 0 1.5px 3px rgb(52 77 89 / 0.14), 0 0 0 8px rgb(177 150 100 / 0.24), 0 8px 22px -8px rgb(177 150 100 / 0.7);
+}
+.acceso .campo input[aria-invalid='true'] {
+  border-width: 2.5px;
+  border-color: var(--bleu-profond);
+  background: color-mix(in srgb, var(--bleu-ciel) 16%, white);
+}
+.acceso .campo-codigo {
+  display: grid;
+  gap: 0.5rem;
+}
+.acceso .campo-codigo input {
+  font-size: 1.35rem;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;              /* balances the spacing after the last figure */
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.acceso-mostrar {
+  justify-self: end;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-width: 1.5px;
+  border-color: rgb(52 77 89 / 0.7);   /* ≥ 3:1 against the card */
+  font-size: var(--texte-taille);
+  font-weight: 600;
+}
+.acceso-mostrar:hover:not(:disabled) { border-color: var(--bleu-profond); }
+.acceso-ojo {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Wide enough: the button beside the code */
+@container (min-width: 24rem) {
+  .acceso .campo-codigo { grid-template-columns: 1fr auto; }
+  .acceso-mostrar { justify-self: stretch; }
+}
+
+/* Error: notice icon, re-announced (and shown again) on each attempt */
+.acceso-error {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bleu-ciel) 30%, white);
+  box-shadow: inset 4px 0 0 var(--bleu-profond), 0 1px 2px rgb(52 77 89 / 0.12);
+  font-weight: 600;
+  line-height: 1.5;
+  animation: aviso 450ms var(--ease-salida) both;
+}
+.acceso-aviso {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.acceso-aviso-punto { fill: currentColor; }
+@keyframes aviso {
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.acceso-formulario--sacudir-a { animation: sacudir-a 420ms ease-in-out; }
+.acceso-formulario--sacudir-b { animation: sacudir-b 420ms ease-in-out; }
+@keyframes sacudir-a { 20% { translate: -6px 0; } 45% { translate: 5px 0; } 70% { translate: -3px 0; } 100% { translate: 0 0; } }
+@keyframes sacudir-b { 20% { translate: -6px 0; } 45% { translate: 5px 0; } 70% { translate: -3px 0; } 100% { translate: 0 0; } }
+
+/* "Acceder al libro": full width, one glint after the entrance */
+.acceso-accion { margin-top: 0.3rem; }
+.acceso-boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 3.4rem;
+  gap: 0.7rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 24px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  transition: background-color 200ms ease-out, transform 250ms var(--ease-salida), box-shadow 250ms ease-out;
+}
+.acceso-boton > * { position: relative; z-index: 1; }
+.acceso-boton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: destello-boton 1.4s ease-in-out 1.9s forwards;
+  pointer-events: none;
+}
+@keyframes destello-boton { to { background-position: -130% 0; } }
+.acceso-boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -12px rgb(52 77 89 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.16);
+}
+.acceso-boton:disabled { opacity: 1; cursor: progress; }
+
+/* Broken seal (code accepted, envelope opened): it splits in two */
+.sello--roto .sello-entero { opacity: 0; }
+.sello--roto .sello-mitad { opacity: 1; }
+.sello--roto .sello-mitad--izq { animation: romper-izq 720ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+.sello--roto .sello-mitad--der { animation: romper-der 720ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+/* Code accepted: the card leaves */
+.acceso--concedido .acceso-pila {
+  animation: retirar-tarjeta 600ms cubic-bezier(0.55, 0, 0.75, 0.2) 280ms both;
+}
+@keyframes romper-izq {
+  0%   { transform: none; }
+  25%  { transform: translate(-1.5px, 0) rotate(-4deg); }
+  100% { transform: translate(-9px, 14px) rotate(-26deg); opacity: 0; }
+}
+@keyframes romper-der {
+  0%   { transform: none; }
+  25%  { transform: translate(1.5px, 0) rotate(4deg); }
+  100% { transform: translate(9px, 16px) rotate(24deg); opacity: 0; }
+}
+@keyframes retirar-tarjeta {
+  from { opacity: 1; transform: none; filter: none; }
+  to   { opacity: 0; transform: perspective(1200px) translateY(-30px) rotateX(-8deg) scale(0.97); filter: blur(4px); }
+}
+
+/* Short portrait screens: tighter spacing (375 × 667 fits without scrolling) */
+@media (orientation: portrait) and (max-height: 700px) {
+  .acceso-escena { padding-block: 2.6rem 1rem; }
+  .acceso { --sello: clamp(4rem, 18cqi, 4.6rem); }
+  .acceso-marco { padding-bottom: 1.1rem; }
+  .acceso-titulo { font-size: clamp(1.9rem, 10cqi, 2.3rem); }
+  .acceso-filete { margin-block: 0.65rem; }
+  .acceso-destinatarios { margin-bottom: 0.2rem; font-size: 0.8rem; }
+  .acceso-formulario { gap: 0.9rem; margin-top: 1.1rem; }
+  .acceso .campo { gap: 0.3rem; }
+}
+
+/* Phones turned sideways: two columns (welcome | form), the seal above the title */
+@media (orientation: landscape) and (max-height: 560px) {
+  .acceso-escena { padding-block: 0.75rem; }
+  .acceso-pila { width: min(100%, 50rem); }
+  .acceso-sobre { inset: 1.1rem -0.5rem -0.5rem 1.2rem; rotate: 1.2deg; }
+  @keyframes sobre { from { rotate: 0deg; translate: -6px -10px; } to { rotate: 1.2deg; translate: 0 0; } }
+  .acceso { --sello: 3.6rem; --margen-marco: 0.6rem; }
+  .acceso-marco {
+    --columnas: 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: var(--columnas);
+    align-items: center;
+    padding: 1rem clamp(1.1rem, 4cqi, 2rem);
+  }
+  .acceso-sello { position: relative; top: auto; left: auto; margin-bottom: 0.45rem; }
+  .acceso-titulo { font-size: clamp(1.9rem, 5cqi, 2.35rem); }
+  .acceso-filete { margin-block: 0.6rem; }
+  .acceso-formulario { position: relative; gap: 0.75rem; margin-top: 0; }
+  .acceso-formulario::before {      /* gold divider between the columns */
+    content: '';
+    position: absolute;
+    left: calc(var(--columnas) / -2);
+    top: 6%;
+    bottom: 6%;
+    width: 1px;
+    background: linear-gradient(transparent, var(--or-doux) 18%, var(--or-doux) 82%, transparent);
+  }
+  .acceso .campo { gap: 0.25rem; }
+  .acceso .campo input { min-height: var(--cible-min); padding-block: 0.5rem; }
+  .acceso-boton { min-height: var(--cible-min); padding-block: 0.6rem; }
+}
+
+/* Reduced motion: everything in place at once, no glint */
+@media (prefers-reduced-motion: reduce) {
+  .acceso-escena *, .acceso-escena *::before, .acceso-escena *::after { animation-delay: 0s !important; }
+  .acceso-boton::after { display: none; }
+}
+
+/* Fields (shared with the admin page) */
+.campo { display: grid; gap: 0.4rem; }
+.campo label { font-weight: 600; }
+.campo input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--cible-min);
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--bleu-profond);
+  border-radius: 10px;
+  background: white;
+  color: var(--bleu-profond);
+  font-family: var(--police-texte);
+  font-size: var(--texte-taille); /* ≥ 16 px: no automatic zoom on iOS */
+}
+.campo input:focus-visible {
+  outline: 3px solid var(--bleu-profond);
+  outline-offset: 2px;
+}
+.campo input[aria-invalid='true'] { border-width: 3px; }
+.indicador-carga--boton {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-width: 2px;
+  border-color: var(--creme);
+  border-top-color: transparent;
+}
+
+/* ==========================================================================
+   Family guest book (livre d'or)
+   — /mensajes (lib/pages/mensajes_page.dart): the same cotton-paper card as
+     the access screen, with a textarea and a voice recorder;
+   — in the book (lib/libro/mensajes_vista.dart): letters after ch. 12;
+   — in the admin page: moderation.
+   ========================================================================== */
+.mensajes-app { display: grid; }
+.mensajes-tarjeta {
+  --margen-marco: clamp(0.65rem, 3.2cqi, 0.95rem);
+  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: min(100% - 2rem, 34rem);
+  margin: clamp(1.5rem, 7svh, 4rem) auto clamp(2rem, 8svh, 4rem);
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  align-content: center;              /* the card and the link below keep their own height */
+  animation: posar-tarjeta 950ms var(--ease-salida) both;
+}
+.mensajes-marco {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(1.6rem, 7cqi, 2.4rem) clamp(1.1rem, 6.5cqi, 2.2rem) clamp(1.4rem, 6.5cqi, 2.2rem);
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 95% 55% at 12% 0%, rgb(255 255 255 / 0.6), transparent 70%),
+    linear-gradient(172deg, color-mix(in srgb, var(--creme) 45%, white), color-mix(in srgb, var(--creme) 75%, white) 65%, color-mix(in srgb, var(--creme) 92%, white));
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 0 0 1px rgb(177 150 100 / 0.26),
+    0 1px 1px rgb(52 77 89 / 0.12),
+    0 18px 32px -14px rgb(52 77 89 / 0.34),
+    0 44px 70px -32px rgb(52 77 89 / 0.38);
+  text-align: center;
+}
+.mensajes-marco .marco-regla rect { animation-duration: 1.4s; animation-delay: 0.3s; }
+.mensajes-marco .marco-esquina { width: clamp(1.1rem, 5.5cqi, 1.6rem); }
+.mensajes-marco .marco-esquina path { animation-duration: 0.8s; animation-delay: 1.05s; }
+.mensajes-cabecera { display: grid; justify-items: center; gap: 0.6rem; }
+.mensajes-rama { width: clamp(5rem, 26cqi, 7rem); }
+.mensajes-titulo {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(2rem, 9cqi, 2.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.mensajes-filete { width: min(60%, 12rem); }
+.mensajes-intro {
+  margin: 0.4rem 0 0;
+  max-width: 28rem;
+  font-size: var(--texte-taille);
+  line-height: var(--texte-interligne);
+  text-wrap: pretty;
+}
+.mensajes-formulario {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: clamp(1.3rem, 6cqi, 1.8rem);
+  text-align: start;
+}
+.mensajes-formulario .campo input,
+.mensajes-formulario .campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid rgb(52 77 89 / 0.78);
+  border-radius: 12px;
+  background: linear-gradient(to bottom, rgb(52 77 89 / 0.05), transparent 45%), color-mix(in srgb, var(--creme) 25%, white);
+  box-shadow: inset 0 1.5px 3px rgb(52 77 89 / 0.14), 0 1px 0 rgb(255 255 255 / 0.9);
+  color: var(--bleu-profond);
+  font-family: var(--police-texte);
+  font-size: var(--texte-taille);
+  line-height: var(--texte-interligne);
+  transition: border-color 200ms ease-out, box-shadow 250ms ease-out;
+}
+.mensajes-formulario .campo textarea { min-height: 10rem; resize: vertical; }
+.mensajes-formulario .campo input::placeholder,
+.mensajes-formulario .campo textarea::placeholder { color: rgb(52 77 89 / 0.72); }
+.mensajes-formulario .campo input:hover,
+.mensajes-formulario .campo textarea:hover { border-color: var(--bleu-profond); }
+.mensajes-formulario .campo input:focus-visible,
+.mensajes-formulario .campo textarea:focus-visible {
+  border-color: var(--bleu-profond);
+  outline: 3px solid var(--bleu-profond);
+  outline-offset: 2px;
+  box-shadow: inset 0 1.5px 3px rgb(52 77 89 / 0.14), 0 0 0 8px rgb(177 150 100 / 0.24);
+}
+.mensajes-contador {
+  justify-self: end;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.mensajes-contador--cerca { font-weight: 700; }
+.mensajes-error {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bleu-ciel) 30%, white);
+  box-shadow: inset 4px 0 0 var(--bleu-profond), 0 1px 2px rgb(52 77 89 / 0.12);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.mensajes-accion { display: grid; }
+.mensajes-enviar { justify-content: center; gap: 0.6rem; width: 100%; }
+.mensajes-salir {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  color: var(--bleu-profond);
+  text-decoration: none;
+}
+.mensajes-salir:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 3px; }
+.mensajes-tarjeta--gracias .mensajes-marco {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding-top: clamp(2rem, 9cqi, 2.8rem);
+}
+.mensajes-sello {
+  width: clamp(4.5rem, 21cqi, 5.5rem);
+  height: clamp(4.5rem, 21cqi, 5.5rem);
+  filter: drop-shadow(0 1.5px 1px rgb(52 77 89 / 0.38)) drop-shadow(0 6px 7px rgb(52 77 89 / 0.2));
+  animation: sellar 800ms cubic-bezier(0.3, 1.35, 0.5, 1) 0.35s both;
+}
+.mensajes-tarjeta--gracias .boton { margin-top: 0.8rem; }
+
+/* Voice recorder */
+.grabadora {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1.5px solid rgb(177 150 100 / 0.7);   /* decorative gold rule */
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.4);
+}
+.grabadora legend { padding-inline: 0.4rem; font-weight: 600; }
+.grabadora-cuerpo { display: grid; gap: 0.75rem; justify-items: start; }
+.grabadora-boton { gap: 0.55rem; min-height: var(--cible-min); }
+.grabadora-boton .icono { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+.grabadora-nota, .grabadora-error { margin: 0; line-height: 1.5; }
+.grabadora-nota { font-size: 1rem; }
+.grabadora-error { font-weight: 600; }
+.grabadora-estado {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-weight: 600;
+}
+.grabadora-punto {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--bleu-profond);
+  animation: latir-grabacion 1.2s ease-in-out infinite;
+}
+@keyframes latir-grabacion { 50% { opacity: 0.25; } }
+.grabadora-tiempo { font-variant-numeric: tabular-nums; }
+.grabadora-progreso {
+  justify-self: stretch;
+  height: 6px;
+  border-radius: 3px;
+  background:
+    linear-gradient(to right, var(--bleu-profond), var(--bleu-profond)) 0 0 / calc(var(--avance, 0) * 100%) 100% no-repeat,
+    rgb(52 77 89 / 0.15);
+}
+.grabadora-cuadrado { width: 0.8rem; height: 0.8rem; border-radius: 2px; background: currentColor; }
+.grabadora-escucha { width: 100%; max-width: 100%; }
+.grabadora-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* In the book: letters from the family after ch. 12 */
+.capitulo--mensajes .mensaje-revelar { display: block; }
+.capitulo--mensajes .mensaje-revelar + .mensaje-revelar { margin-top: clamp(1.6rem, 5vw, 2.4rem); }
+.mensaje-carta {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: clamp(1.3rem, 5vw, 2rem) clamp(1.1rem, 5vw, 2rem);
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    radial-gradient(ellipse 90% 50% at 15% 0%, rgb(255 255 255 / 0.6), transparent 70%),
+    color-mix(in srgb, var(--creme) 55%, white);
+  background-blend-mode: soft-light, normal, normal;
+  box-shadow:
+    inset 0 0 0 1px rgb(177 150 100 / 0.45),
+    inset 0 0 0 6px rgb(255 255 255 / 0.35),
+    inset 0 0 0 7px rgb(177 150 100 / 0.35),
+    0 2px 4px rgb(52 77 89 / 0.12),
+    0 30px 54px -32px rgb(52 77 89 / 0.6);
+}
+.mensaje-carta--izquierda { margin-inline: 0 auto; rotate: -0.6deg; }
+.mensaje-carta--derecha { margin-inline: auto 0; rotate: 0.6deg; }
+.mensaje-texto {
+  display: grid;
+  gap: 0.8rem;
+  font-size: clamp(1.2rem, 3.8vw, 1.35rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.mensaje-texto p { margin: 0; white-space: pre-line; }
+.mensaje-firma {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  margin: 0;
+  text-align: end;
+}
+.mensaje-autor {
+  font-family: var(--police-titre);
+  font-size: clamp(1.5rem, 5vw, 1.8rem);
+  font-style: italic;
+  font-weight: 600;
+}
+.mensaje-autor::before { content: '— '; }
+.mensaje-parentesco { font-size: var(--texte-taille); }
+@media (max-width: 30rem) {
+  .mensaje-carta--izquierda, .mensaje-carta--derecha { margin-inline: 0; rotate: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mensajes-tarjeta, .mensajes-sello { animation: none; }
+  .mensajes-app *, .mensajes-app *::before, .mensajes-app *::after { animation-delay: 0s !important; }
+  .grabadora-punto { animation: none; }
+}
+
+/* ==========================================================================
+   Family evening (Velada en familia)
+   — TV side (lib/components/velada_tv.dart): a discreet button in the bottom
+     right corner of large screens, a pairing panel with the room number;
+   — phone side (/control, lib/pages/control_page.dart): the remote control.
+   ========================================================================== */
+/* The container stays (the book opens its panels on phones too); only the
+   floating button is for large screens. */
+.libro-app > .velada {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 6;
+  animation: aparecer 800ms ease-out 3s both;
+}
+@media (max-width: 47.99rem) { .velada-boton { display: none !important; } }
+.velada-boton {
+  gap: 0.5rem;
+  border-width: 1.5px;
+  background: rgb(255 255 255 / 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 6px 14px -8px rgb(52 77 89 / 0.6);
+  opacity: 0.8;
+  transition: opacity 200ms ease-out, background-color 200ms ease-out;
+}
+.velada-boton:hover, .velada-boton:focus-visible { opacity: 1; background: rgb(255 255 255 / 0.85); }
+.velada-boton .icono { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+.velada-boton--conectado { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--or-doux), 0 6px 14px -8px rgb(52 77 89 / 0.6); }
+.libro-app--abriendo > .velada { opacity: 0; pointer-events: none; }
+
+.velada-panel {
+  width: min(46rem, 94vw);
+  max-width: none;
+  padding: clamp(1.4rem, 4vw, 2.2rem) clamp(1.4rem, 4vw, 2.4rem) clamp(1.2rem, 3vw, 1.8rem) !important;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.5), inset 0 0 0 6px rgb(255 255 255 / 0.3), inset 0 0 0 7px rgb(177 150 100 / 0.35), 0 34px 80px -28px rgb(52 77 89 / 0.65) !important;
+}
+.velada-panel p { margin: 0.4rem 0; line-height: var(--texte-interligne); }
+.velada-titulo { margin: 0 0 0.6rem; font-family: var(--police-titre); font-size: 2rem; }
+.velada-direccion {
+  font-weight: 700;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+}
+.velada-numero {
+  margin: 0.6rem 0 0.4rem !important;
+  font-family: var(--police-titre);
+  font-size: clamp(3.5rem, 9vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-indent: 0.25em;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1 !important;
+}
+.velada-estado { font-weight: 600; }
+.velada-estado--conectado::before { content: '✓ '; }
+.velada-panel .boton { margin-top: 0.9rem; }
+.velada-intro { font-style: italic; }
+.velada-panel > .indicador-carga { margin: 1.2rem auto 0.4rem; }
+.velada-panel--telefono { width: min(30rem, 94vw); }
+.velada-lista {
+  margin: 1rem 0 0.4rem;
+  padding-left: 1.6rem;
+  display: grid;
+  gap: 0.6rem;
+  text-align: start;
+  line-height: var(--texte-interligne);
+}
+.velada-lista li::marker { font-weight: 700; }
+.velada-usar { width: 100%; gap: 0.6rem; }
+.velada-usar .icono { width: 1.4rem; height: 1.4rem; }
+.velada-panel--telefono .velada-cerrar { width: 100%; }
+
+/* Phone: the remote control */
+.control {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 30rem);
+  margin: clamp(1.2rem, 5svh, 2.5rem) auto 2.5rem;
+  display: grid;
+  gap: 1.1rem;
+  animation: posar-tarjeta 700ms var(--ease-salida) both;
+}
+.control-cabecera {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: 3px;
+  background:
+    var(--textura-papel),
+    color-mix(in srgb, var(--creme) 60%, white);
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.45), 0 14px 30px -20px rgb(52 77 89 / 0.6);
+  text-align: center;
+}
+.control-sobre { margin: 0; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.control-titulo {
+  margin: 0.2rem 0 0;
+  font-family: var(--police-titre);
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.control-acciones { display: grid; gap: 0.7rem; }
+.control-accion { justify-content: center; width: 100%; min-height: 3.5rem; white-space: normal; }
+.control-nota { margin: 0; text-align: center; line-height: 1.5; }
+.control-desplazar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.control-flecha {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 5.5rem;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.45);
+}
+.control-flecha .icono { width: 2.2rem; height: 2.2rem; fill: currentColor; }
+.control-fila { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.control-secundario { flex: 1 1 8rem; justify-content: center; }
+.control-secundario[aria-pressed='true'] { background: rgb(52 77 89 / 0.1); }
+.control-indice {
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.45);
+  box-shadow: inset 0 0 0 1.5px rgb(52 77 89 / 0.35);
+}
+.control-indice summary {
+  min-height: var(--cible-min);
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.control-indice summary:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 2px; border-radius: 14px; }
+.control-indice ol { list-style: none; margin: 0; padding: 0 0.5rem 0.6rem; display: grid; gap: 0.25rem; }
+.control-capitulo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--cible-min);
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bleu-profond);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.control-capitulo:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 1px; }
+.control-capitulo--actual { background: rgb(52 77 89 / 0.1); font-weight: 600; }
+.control-capitulo-numero { min-width: 1.6rem; font-variant-numeric: tabular-nums; }
+.control-desconectar { justify-self: center; }
+.control-numero {
+  font-size: 1.6rem !important;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-align: center;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .libro-app > .velada, .control { animation: none; }
+}
+.control-app { min-height: 100vh; min-height: 100svh; }
+.control { align-self: start; align-content: start; }
+
+/* QR code beside the typed path (stacked on narrow screens) */
+.velada-pasos {
+  display: grid;
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+@media (min-width: 44rem) {
+  .velada-pasos { grid-template-columns: auto 1fr; }
+  .velada-paso + .velada-paso { padding-left: 2rem; border-left: 1px solid rgb(177 150 100 / 0.5); }
+}
+.velada-paso--qr { display: grid; justify-items: center; gap: 0.4rem; }
+.codigo-qr { display: block; }
+.codigo-qr-fondo { fill: white; }
+.codigo-qr-modulos { fill: var(--bleu-profond); }
+.velada-qr {
+  width: clamp(11rem, 22vw, 14rem);
+  height: auto;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.5), 0 6px 16px -10px rgb(52 77 89 / 0.6);
+}
+.mensaje-carta--vacia { margin-inline: auto !important; rotate: none !important; text-align: center; }
+.mensaje-vacio {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Administration (French, private use) — lib/pages/admin_page.dart
+   Same charter as the book (cream, deep blue, gold as decoration only); a
+   muted brick red marks destructive actions, here only.
+   ========================================================================== */
+.admin-app {
+  --admin-doux: color-mix(in srgb, var(--bleu-profond) 82%, var(--creme));
+  --admin-carte: color-mix(in srgb, var(--creme) 35%, white);
+  --admin-trait: rgb(52 77 89 / 0.14);
+  --admin-danger: #8C3A2B;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.admin-ic { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
+
+/* Top bar */
+.admin-barre {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem clamp(1rem, 4vw, 2rem);
+  background: color-mix(in srgb, var(--creme) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--or-doux) 45%, transparent);
+}
+.admin-barre-titre { display: grid; min-width: 0; }
+.admin-barre-titre h1 { margin: 0; font-size: 1.6rem; }
+.admin-barre-titre p { font-size: 0.9rem; font-style: italic; color: var(--admin-doux); }
+.admin-barre-compte { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.admin-barre-email {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: var(--admin-doux);
+}
+
+/* Page */
+.admin {
+  box-sizing: border-box;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem) 7rem;
+}
+.admin--connexion {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-bottom: 3rem;
+}
+.admin-tableau, .admin-pile { display: grid; gap: 1.25rem; }
+.admin-colonnes { display: grid; gap: 1.25rem; align-items: start; }
+@media (min-width: 62rem) {
+  .admin-colonnes { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+/* Cards */
+.admin-carte {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--admin-carte);
+  border: 1px solid var(--admin-trait);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgb(52 77 89 / 0.06), 0 10px 28px -18px rgb(52 77 89 / 0.35);
+  scroll-margin-top: 5.5rem;
+}
+.admin-carte-entete { display: flex; align-items: center; gap: 0.85rem; }
+.admin-carte-entete h2 { margin: 0; font-size: 1.55rem; }
+.admin-sous-titre { font-size: 0.95rem; color: var(--admin-doux); line-height: 1.45; }
+.admin-tuile-icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: rgb(52 77 89 / 0.08);
+  color: var(--bleu-profond);
+}
+.admin-tuile-icone--petite { width: 2.25rem; height: 2.25rem; border-radius: 10px; }
+.admin-tuile-icone--petite .admin-ic { width: 1.1rem; height: 1.1rem; }
+.admin-tuile-icone--danger { background: color-mix(in srgb, var(--admin-danger) 10%, white); color: var(--admin-danger); }
+
+/* Overview tiles */
+.admin-apercu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (min-width: 56rem) { .admin-apercu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+.admin-tuile {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  background: var(--admin-carte);
+  border: 1px solid var(--admin-trait);
+  border-radius: 16px;
+  color: var(--bleu-profond);
+  font: inherit;
+  text-align: start;
+}
+.admin-tuile--action { cursor: pointer; transition: border-color 200ms ease-out, background-color 200ms ease-out; }
+.admin-tuile--action:hover { border-color: var(--bleu-profond); }
+.admin-tuile--action:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 2px; }
+.admin-tuile--alerte {
+  background: color-mix(in srgb, var(--or-doux) 14%, white);
+  border-color: var(--or-doux);
+  box-shadow: inset 4px 0 0 var(--or-doux);
+}
+.admin-tuile-libelle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--admin-doux);
+}
+.admin-tuile-libelle .admin-ic { width: 1.05rem; height: 1.05rem; }
+.admin-tuile-valeur {
+  font-family: var(--police-titre);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.admin-tuile-valeur--texte { font-size: 1.55rem; line-height: 1.15; }
+.admin-tuile-note { font-size: 0.9rem; color: var(--admin-doux); line-height: 1.35; }
+.admin-pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.admin-pastille::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; }
+.admin-pastille--ok { background: color-mix(in srgb, var(--vert-sauge) 22%, white); }
+.admin-pastille--ok::before { background: var(--vert-sauge); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vert-sauge) 30%, transparent); }
+.admin-pastille--off { background: color-mix(in srgb, var(--admin-danger) 10%, white); color: var(--admin-danger); }
+
+/* New access code */
+.admin-code {
+  border: 2px solid var(--or-doux);
+  background: color-mix(in srgb, var(--or-doux) 9%, white);
+  animation: surgir 400ms var(--ease-salida) both;
+}
+.admin-code:focus { outline: none; }
+.admin-code-valeur { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.admin-code-valeur span {
+  display: grid;
+  place-items: center;
+  width: clamp(2.5rem, 11vw, 3.25rem);
+  height: clamp(3.1rem, 13vw, 4rem);
+  border: 1px solid var(--or-doux);
+  border-radius: 12px;
+  background: white;
+  font-family: var(--police-titre);
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.admin-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgb(52 77 89 / 0.05);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.admin-note .admin-ic { margin-top: 0.1rem; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Guest book: filters */
+.admin-filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.admin-filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.45rem 0.35rem 1rem;
+  border: 1.5px solid rgb(52 77 89 / 0.3);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--bleu-profond);
+  font: 600 1rem var(--police-texte);
+  cursor: pointer;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+.admin-filtre:hover { border-color: var(--bleu-profond); }
+.admin-filtre--actif { background: var(--bleu-profond); border-color: var(--bleu-profond); color: var(--creme); }
+.admin-filtre:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 2px; }
+.admin-compteur {
+  min-width: 1.75rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 20px;
+  background: rgb(52 77 89 / 0.1);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+.admin-filtre--actif .admin-compteur { background: rgb(243 235 221 / 0.22); }
+
+/* Guest book: messages */
+.admin-liste-messages { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.admin-msg {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(52 77 89 / 0.12);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.75);
+  transition: opacity 200ms ease-out;
+}
+.admin-msg--occupe { opacity: 0.7; }
+.admin-msg-entete { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.admin-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bleu-ciel) 50%, white);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.admin-msg-qui { display: grid; min-width: 0; line-height: 1.35; }
+.admin-msg-qui strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+.admin-msg-meta { font-size: 0.9rem; color: var(--admin-doux); }
+.admin-etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-inline-start: auto;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  background: rgb(52 77 89 / 0.08);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.admin-etiquette .admin-ic { width: 1rem; height: 1rem; }
+.admin-msg-texte {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid var(--or-doux);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.admin-msg-texte p { white-space: pre-line; }
+.admin-msg-audio { width: 100%; }
+.admin-ecouter { justify-self: start; }
+.admin-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(52 77 89 / 0.1);
+}
+.admin-espace { flex: 1; }
+
+/* Text buttons and destructive actions */
+.admin-bouton-texte {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bleu-profond);
+  font: 600 1rem var(--police-texte);
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+.admin-bouton-texte:hover:not(:disabled) { background: rgb(52 77 89 / 0.08); }
+.admin-bouton-texte:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: 2px; }
+.admin-bouton-texte:disabled { opacity: 0.55; cursor: default; }
+.admin-bouton-texte--danger { color: var(--admin-danger); }
+.admin-bouton-texte--danger:hover:not(:disabled) { background: color-mix(in srgb, var(--admin-danger) 9%, transparent); }
+.admin .admin-danger { color: var(--admin-danger); border-color: var(--admin-danger); }
+.admin .admin-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--admin-danger) 8%, transparent); }
+.admin-danger-plein { background: var(--admin-danger); border-color: var(--admin-danger); color: white; }
+.admin-danger-plein:hover:not(:disabled) { background: color-mix(in srgb, var(--admin-danger) 85%, black); }
+.admin-app .boton .admin-ic { width: 1.15rem; height: 1.15rem; }
+.admin-app .boton .indicador-carga--pequeno { width: 1.05rem; height: 1.05rem; border-width: 2px; }
+.admin-app .boton--pleno .indicador-carga--pequeno { border-color: rgb(243 235 221 / 0.4); border-top-color: var(--creme); }
+
+/* Settings rows (family access, links) */
+.admin-reglages { list-style: none; margin: 0; padding: 0; display: grid; }
+.admin-reglage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgb(52 77 89 / 0.1);
+}
+.admin-reglage:first-child { border-top: 0; padding-top: 0.2rem; }
+.admin-reglage:last-child { padding-bottom: 0; }
+.admin-reglage-texte { display: grid; min-width: 0; line-height: 1.4; }
+.admin-reglage-texte strong { font-size: 1rem; }
+.admin-reglage-texte span { font-size: 0.92rem; color: var(--admin-doux); }
+.admin-app .admin-url { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.82rem; overflow-wrap: anywhere; }
+.admin-copier .admin-ic { width: 1.2rem; height: 1.2rem; }
+@media (max-width: 30rem) {
+  .admin-reglage > .boton:not(.admin-copier) { grid-column: 2; justify-self: start; }
+}
+
+/* Empty / error states */
+.admin-vide {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 1.75rem 1rem;
+  text-align: center;
+}
+.admin-vide-icone {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  background: rgb(52 77 89 / 0.06);
+  color: var(--admin-doux);
+}
+.admin-vide-icone .admin-ic { width: 1.75rem; height: 1.75rem; }
+.admin-vide strong { font-size: 1.1rem; }
+.admin-vide p { max-width: 28rem; font-size: 0.95rem; color: var(--admin-doux); line-height: 1.45; }
+.admin-vide .boton { margin-top: 0.6rem; }
+
+/* Footer */
+.admin-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--or-doux) 35%, transparent);
+  font-size: 0.9rem;
+  color: var(--admin-doux);
+}
+.admin-tourne { display: inline-flex; }
+.admin-tourne .admin-ic { animation: girar 1s linear infinite; }
+
+/* Notifications */
+.admin-toasts {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(34rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.admin-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  border-radius: 14px;
+  background: var(--bleu-profond);
+  color: var(--creme);
+  box-shadow: 0 14px 32px -12px rgb(52 77 89 / 0.7);
+  pointer-events: auto;
+  animation: admin-toast 220ms var(--ease-salida) both;
+}
+.admin-toast--erreur { background: var(--admin-danger); }
+.admin-toast p { flex: 1; padding-block: 0.4rem; font-size: 0.98rem; line-height: 1.4; }
+.admin-toast-action, .admin-toast-fermer {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--creme);
+  font: 700 1rem var(--police-texte);
+  cursor: pointer;
+}
+.admin-toast-action { text-decoration: underline; text-underline-offset: 3px; }
+.admin-toast-fermer { padding: 0; }
+.admin-toast-action:hover, .admin-toast-fermer:hover { background: rgb(255 255 255 / 0.12); }
+.admin-toast-action:focus-visible, .admin-toast-fermer:focus-visible { outline: 2px solid var(--creme); outline-offset: 1px; }
+@keyframes admin-toast { from { opacity: 0; transform: translateY(0.75rem); } }
+
+/* Confirmation dialog */
+.admin-dialogue {
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--creme) 45%, white);
+  color: var(--bleu-profond);
+  box-shadow: 0 24px 60px -20px rgb(52 77 89 / 0.6);
+}
+.admin-dialogue[open] { animation: admin-dialogue 220ms var(--ease-salida) both; }
+.admin-dialogue::backdrop { background: rgb(52 77 89 / 0.45); backdrop-filter: blur(2px); }
+.admin-dialogue-entete { display: flex; align-items: center; gap: 0.85rem; }
+.admin-dialogue-entete h2 { margin: 0; font-size: 1.5rem; }
+.admin-consequences { display: grid; gap: 0.45rem; margin: 1.1rem 0 0; padding-left: 1.3rem; font-size: 1rem; line-height: 1.45; }
+.admin-consequences li::marker { color: var(--or-doux); }
+.admin-dialogue--danger .admin-consequences li:last-child { font-weight: 600; }
+.admin-dialogue-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; margin-top: 1.5rem; }
+@keyframes admin-dialogue { from { opacity: 0; transform: translateY(0.75rem) scale(0.98); } }
+
+/* Sign-in */
+.admin-connexion { display: grid; gap: 1.5rem; width: min(26rem, 100%); }
+.admin-connexion-entete { display: grid; justify-items: center; gap: 0.3rem; text-align: center; }
+.admin-connexion-entete h1 { margin: 0; font-size: 2.5rem; }
+.admin-connexion-entete p { color: var(--admin-doux); font-size: 1rem; }
+.admin-rama { width: 7rem; margin-bottom: 0.25rem; }
+.admin-surtitre { font-size: 0.82rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.admin-formulaire { gap: 1.1rem; padding: 1.5rem; }
+.admin-champ-mdp { position: relative; }
+.admin-champ-mdp input { padding-right: 3.25rem; }
+.admin-oeil {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bleu-profond);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.admin-oeil:hover { background: rgb(52 77 89 / 0.08); }
+.admin-oeil:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: -3px; }
+.admin-erreur-champ {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--admin-danger) 9%, white);
+  color: var(--admin-danger);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.admin-erreur-champ .admin-ic { margin-top: 0.1rem; }
+.admin-bouton-large { width: 100%; }
+
+/* Loading skeleton */
+.admin-squelette { display: grid; gap: 1.25rem; }
+.admin-squelette-barre, .admin-squelette-tuile, .admin-squelette-carte {
+  border-radius: 16px;
+  background: linear-gradient(100deg, rgb(52 77 89 / 0.06) 30%, rgb(52 77 89 / 0.11) 50%, rgb(52 77 89 / 0.06) 70%) 0 0 / 300% 100%;
+  animation: admin-reflet 1.4s ease-in-out infinite;
+}
+.admin-squelette-barre { height: 3.25rem; border-radius: 12px; }
+.admin-squelette-tuile { height: 7.5rem; }
+.admin-squelette-carte { height: 16rem; }
+.admin-squelette-carte--haute { height: 26rem; }
+@keyframes admin-reflet { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (max-width: 40rem) {
+  .admin-barre-email { display: none; }
+}
+@media (max-width: 30rem) {
+  .admin-masquable {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .admin-tuile { padding: 0.85rem 0.9rem; }
+  .admin-tuile-valeur { font-size: 2.1rem; }
+  .admin-tuile-valeur--texte { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-toast, .admin-dialogue[open], .admin-code { animation: none; }
+  .admin-squelette-barre, .admin-squelette-tuile, .admin-squelette-carte { animation: none; }
+  .admin-tourne .admin-ic { animation-duration: 3s; }
+}
+
+/* ---------- Admin: QR card section and printable card ---------- */
+.admin-carte-qr { display: grid; gap: 0.9rem; }
+.admin-carte-qr input { font-size: 1.35rem; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+.admin-carte-qr-format { margin: 0; color: var(--admin-doux); font-size: 0.9rem; line-height: 1.45; }
+.admin-bouton-large .admin-ic { margin-right: 0.15rem; }
+
+/* Never on screen: only printed, while <html> has .impression-carte
+   (the A6 @page rule is added for that print only, see admin_page.dart). */
+.carte-impression { display: none; }
+@media print {
+  html.impression-carte, html.impression-carte body {
+    margin: 0 !important; padding: 0 !important; min-height: 0 !important; background: none !important;
+  }
+  html.impression-carte .admin-app { display: block; min-height: 0; padding: 0; background: none; }
+  html.impression-carte .admin-app > :not(.carte-impression) { display: none !important; }
+  html.impression-carte .carte-impression { display: block; }
+}
+.carte-impression { color: var(--bleu-profond); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.carte-impression * { margin: 0; box-sizing: border-box; animation: none !important; transition: none !important; }
+.carte-face { position: relative; width: 148mm; height: 105mm; overflow: hidden; break-after: page; page-break-after: always; }
+.carte-face:last-child { break-after: auto; page-break-after: auto; }
+.carte-marco { position: absolute; inset: 6mm; border: 0.45mm solid var(--or-doux); }
+.carte-marco::after { content: ''; position: absolute; inset: 1.1mm; border: 0.2mm solid var(--or-doux); opacity: 0.8; }
+.carte-coin { position: absolute; width: 7mm; height: 7mm; }
+.carte-coin-trait { fill: none; stroke: var(--or-doux); stroke-width: 1.4; }
+.carte-coin-point { fill: var(--or-doux); }
+.carte-coin--hg { top: 8.2mm; left: 8.2mm; }
+.carte-coin--hd { top: 8.2mm; right: 8.2mm; transform: scaleX(-1); }
+.carte-coin--bg { bottom: 8.2mm; left: 8.2mm; transform: scaleY(-1); }
+.carte-coin--bd { bottom: 8.2mm; right: 8.2mm; transform: scale(-1, -1); }
+.carte-impression .rama-tallo { stroke-dashoffset: 0; }
+.carte-impression .rama-hoja, .carte-impression .rama-flor { opacity: 1; scale: 1; }
+.carte-rama { width: 30mm; margin-bottom: 2.5mm; }
+.carte-rama--petite { width: 22mm; margin-bottom: 1mm; }
+
+/* Front: woven sky-blue cloth */
+.carte-recto {
+  display: grid; place-content: center; justify-items: center; text-align: center;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.07) 0 0.25mm, transparent 0.25mm 0.6mm),
+    repeating-linear-gradient(90deg, rgb(52 77 89 / 0.05) 0 0.25mm, transparent 0.25mm 0.6mm),
+    radial-gradient(ellipse at 30% 20%, #BCD7E8, var(--bleu-ciel) 55%, #97BDD6);
+}
+.carte-titre { font: 600 25pt/1.05 var(--police-titre); letter-spacing: 0.01em; }
+.carte-noms { font: italic 500 17pt/1.2 var(--police-titre); margin-top: 1mm; }
+.carte-filet { position: relative; width: 26mm; height: 0.35mm; margin: 3mm 0 2.6mm;
+  background: linear-gradient(to right, transparent, var(--oro-oscuro) 14%, var(--oro-claro) 50%, var(--oro-oscuro) 86%, transparent); }
+.carte-filet::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1.6mm; height: 1.6mm;
+  background: var(--or-doux); transform: translate(-50%, -50%) rotate(45deg); }
+.carte-annees { font: 600 13pt/1.2 var(--police-titre); letter-spacing: 0.16em; }
+.carte-date { font: 400 10pt/1.4 var(--police-texte); margin-top: 0.8mm; }
+.carte-devise { font: italic 400 10pt/1.4 var(--police-texte); margin-top: 1.4mm; }
+
+/* Back: cream paper, QR in a white mat, access details */
+.carte-verso {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8mm; padding: 0 15mm;
+  background: radial-gradient(ellipse at 40% 30%, #FBF7F0, var(--creme) 70%);
+}
+.carte-qr { width: 46mm; height: 46mm; padding: 1mm; background: #fff;
+  box-shadow: 0 0 0 0.3mm var(--or-doux), 0 0.6mm 2mm rgb(52 77 89 / 0.25); }
+.carte-qr .codigo-qr { width: 100%; height: 100%; }
+.carte-donnees { display: grid; gap: 1.2mm; min-width: 0; }
+.carte-donnees-titre { font: 600 17pt/1.1 var(--police-titre); }
+.carte-donnees-noms { font: italic 500 12pt/1.2 var(--police-titre); margin-bottom: 2mm; }
+.carte-adresse { font: 400 7.6pt/1.3 var(--police-texte); word-break: break-all; opacity: 0.9; margin-bottom: 2.4mm; }
+.carte-libelle { font: 600 7.6pt/1.2 var(--police-texte); letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+.carte-valeur { font: 400 12pt/1.3 var(--police-texte); min-height: 6.5mm; border-bottom: 0.25mm dotted var(--or-doux); margin-bottom: 1.6mm; }
+.carte-valeur--code { font-weight: 600; letter-spacing: 0.22em; font-variant-numeric: tabular-nums; }
+
+/* ---------- Invitation to put the book on the home screen (phones, tablets) ---------- */
+/* .libro-app > : as specific as the cover rule that makes its children relative */
+.libro-app > .instalar {
+  position: fixed;
+  z-index: 7;
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: 0.45rem 0.3rem 0.45rem 0.85rem;
+  border-radius: 14px;
+  background: rgb(251 247 240 / 0.97);
+  color: var(--bleu-profond);
+  box-shadow: inset 0 0 0 1px rgb(177 150 100 / 0.55), 0 14px 30px -16px rgb(52 77 89 / 0.6);
+  animation: instalar-llegar 600ms var(--ease-salida) 2.5s both;
+}
+/* Tablets: bottom left, clear of the « family evening » button on the right */
+@media (min-width: 48rem) { .libro-app > .instalar { right: auto; margin: 0; } }
+.instalar-icono {
+  flex: none; width: 1.9rem; height: 1.9rem;
+  fill: none; stroke: var(--bleu-profond); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.instalar-texto { flex: 1; min-width: 0; margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.instalar-agregar { flex: none; }
+.instalar-cerrar {
+  flex: none; display: grid; place-items: center; width: 48px; height: 48px;
+  border: 0; border-radius: 10px; background: transparent; color: var(--bleu-profond); cursor: pointer;
+}
+.instalar-cerrar:hover { background: rgb(52 77 89 / 0.08); }
+.instalar-cerrar:focus-visible { outline: 3px solid var(--bleu-profond); outline-offset: -3px; }
+.instalar-cruz { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@keyframes instalar-llegar { from { opacity: 0; transform: translateY(1rem); } }
+
+.instalar-panel {
+  width: min(30rem, 92vw);
+  max-width: none;
+  padding: clamp(1.4rem, 5vw, 2rem) !important;
+  box-sizing: border-box;
+}
+.instalar-titulo { margin: 0 0 1rem; font-family: var(--police-titre); font-size: 1.8rem; line-height: 1.15; text-align: center; }
+.instalar-pasos { display: grid; gap: 0.85rem; margin: 0 0 1.2rem; padding-left: 1.6rem; font-size: var(--texte-taille); line-height: 1.5; }
+.instalar-pasos li::marker { font-weight: 700; }
+.instalar-compartir {
+  width: 1.45em; height: 1.45em; vertical-align: -0.35em;
+  fill: none; stroke: var(--bleu-profond); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.instalar-panel .boton { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .instalar { animation: none; } }
+/* Small phones: the text gets the icon's room (two lines instead of four) */
+@media (max-width: 25rem) {
+  .instalar-icono { display: none; }
+  .libro-app > .instalar { gap: 0.4rem; padding-left: 0.9rem; }
+  .instalar-texto { font-size: 1rem; }
+}
+
+/* Quick guide (admin « Guide d'utilisation »): A6 portrait, two sides, only
+   printed while <html> has .impression-guia. Same layout as
+   ressources/tarjeta/guia.pdf (tool/guia_uso.mjs). */
+.guia-impression { display: none; }
+@media print {
+  html.impression-guia, html.impression-guia body {
+    margin: 0 !important; padding: 0 !important; min-height: 0 !important; background: none !important;
+  }
+  html.impression-guia .admin-app { display: block; min-height: 0; padding: 0; background: none; }
+  html.impression-guia .admin-app > :not(.guia-impression) { display: none !important; }
+  html.impression-guia .guia-impression { display: block; }
+}
+.guia-impression { color: var(--bleu-profond); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.guia-impression * { margin: 0; padding: 0; box-sizing: border-box; animation: none !important; transition: none !important; }
+.guia-impression .rama-tallo { stroke-dashoffset: 0; }
+.guia-impression .rama-hoja, .guia-impression .rama-flor { opacity: 1; scale: 1; }
+.guia-face {
+  position: relative; width: 105mm; height: 148mm; overflow: hidden;
+  break-after: page; page-break-after: always;
+  display: flex; flex-direction: column; padding: 10.5mm 10.5mm 11.5mm;
+  background: radial-gradient(ellipse at 40% 25%, #FBF7F0, var(--creme) 72%);
+}
+.guia-face:last-child { break-after: auto; page-break-after: auto; }
+.guia-marco { inset: 5mm; }
+.guia-coin { width: 6mm; height: 6mm; }
+.guia-coin.carte-coin--hg { top: 7.2mm; left: 7.2mm; }
+.guia-coin.carte-coin--hd { top: 7.2mm; right: 7.2mm; }
+.guia-coin.carte-coin--bg { bottom: 7.2mm; left: 7.2mm; }
+.guia-coin.carte-coin--bd { bottom: 7.2mm; right: 7.2mm; }
+.guia-cabecera { display: grid; justify-items: center; text-align: center; margin-bottom: 1.6mm; }
+.guia-rama { width: 20mm; margin-bottom: 0.8mm; }
+.guia-sobre { font: italic 500 10.5pt/1.15 var(--police-titre); }
+.guia-titre { font: 600 19pt/1.05 var(--police-titre); letter-spacing: 0.01em; }
+.guia-impression .guia-filet { width: 24mm; margin: 2mm 0 0; }
+.guia-secciones { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 1.8mm; }
+.guia-seccion header { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.3mm; }
+.guia-icone {
+  flex: none; width: 8.5mm; height: 8.5mm; padding: 1.6mm !important; border-radius: 50%;
+  background: rgb(130 156 131 / 0.22); box-shadow: inset 0 0 0 0.25mm var(--or-doux);
+  fill: none; stroke: var(--bleu-profond); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round;
+}
+.guia-seccion h2 { font: 600 13.5pt/1.1 var(--police-titre); font-variant-numeric: lining-nums; }
+.guia-seccion ol { list-style: none; counter-reset: paso; display: grid; gap: 0.8mm; }
+.guia-seccion li {
+  counter-increment: paso; position: relative; padding-left: 5mm !important;
+  font: 400 8.4pt/1.36 var(--police-texte);
+}
+.guia-seccion li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0.35mm; width: 3.6mm; height: 3.6mm;
+  border-radius: 50%; background: var(--bleu-profond); color: var(--creme);
+  font: 600 6.6pt/3.6mm var(--police-texte); text-align: center;
+}
+.guia-impression b { font-weight: 600; }
+.guia-nota {
+  margin-top: 1.1mm !important; padding: 1mm 2mm !important; border-left: 0.6mm solid var(--or-doux);
+  background: rgb(177 150 100 / 0.12); font: italic 400 8pt/1.35 var(--police-texte);
+}
+.guia-compartir {
+  width: 3.4mm; height: 3.4mm; vertical-align: -0.6mm;
+  fill: none; stroke: var(--bleu-profond); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.guia-pie { text-align: center; font: italic 500 11pt/1.2 var(--police-titre); margin-top: 2mm !important; }
